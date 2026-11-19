@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Last Minute Local Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3DBFA0;
+    --teal-dark: #2A9E82;
+    --teal-deep: #1F7E68;
+    --teal-tint: #E6F5F0;
+    --bg: #FFFFFF;
+    --surface: #F7F9F8;
+    --ink: #2C2C2C;
+    --grey: #6B7280;
+    --grey-light: #D1D5DB;
+    --amber: #F59E0B;
+    --red: #EF4444;
+    --line: #E5E9E8;
+    --input-bg: #FFFCEF;
+    --input-border: #E8D98A;
+    --radius-card: 18px;
+    --radius-sm: 10px;
+    --shadow-card: 0 18px 40px -22px rgba(31, 126, 104, 0.22), 0 2px 8px rgba(44,44,44,0.05);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; }
+  html { overflow-x: hidden; }
+  body {
+    background: #EEF2F1;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 80px;
+    overflow-x: hidden;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  /* ---------------- Top bar ---------------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--teal-deep);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(31,126,104,0.25);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(61,191,160,0.3); flex-shrink: 0; }
+  .brand h1 { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .brand p { font-size: 12px; margin: 1px 0 0; color: rgba(255,255,255,0.7); font-weight: 500; }
+  .topbar .spacer { flex: 1; }
+  .preset-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .preset-group[hidden] { display: none; }
+  .preset-group span.lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.65); font-weight: 700; margin-right: 4px; }
+  .btn {
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #fff;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.2); }
+  .btn.active { background: #fff; color: var(--teal-deep); border-color: #fff; }
+  .btn.ghost { border-color: rgba(255,255,255,0.25); }
+
+  @media (max-width: 560px) {
+    .topbar { position: static; padding: 14px 16px; gap: 12px; }
+    .brand h1 { font-size: 15px; }
+    .brand p { font-size: 11px; }
+    .preset-group span.lbl { display: none; }
+    .btn { padding: 6px 11px; font-size: 12px; }
+  }
+
+  /* ---------------- Layout ---------------- */
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 28px 32px 0; }
+  .grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .wrap { padding: 18px 14px 0; } }
+
+  .card {
+    background: #fff; border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .card + .card { margin-top: 24px; }
+  .card-head {
+    padding: 16px 22px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .card-head h2 { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .card-head .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 800; color: var(--teal-dark); }
+  .card-head .hint { font-size: 11px; color: var(--grey); margin-left: auto; font-weight: 500; }
+  .card-body { padding: 8px 22px 18px; }
+
+  .group-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 800;
+    color: var(--grey); margin: 18px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line);
+  }
+  .group-label:first-child { border-top: none; padding-top: 4px; margin-top: 6px; }
+
+  /* ---------------- Input rows ---------------- */
+  .row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+  .row label { font-size: 13px; color: var(--ink); flex: 1; font-weight: 500; }
+  .row label small { display: block; color: var(--grey); font-size: 11px; font-weight: 400; margin-top: 1px; }
+  .input-cell { display: flex; align-items: center; gap: 0; }
+  .input-cell .pre, .input-cell .post {
+    font-size: 12px; color: var(--grey); font-weight: 600; padding: 0 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  input[type=number] {
+    width: 86px; text-align: right;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
+    color: var(--teal-deep);
+    background: var(--input-bg); border: 1.5px solid var(--input-border);
+    border-radius: 7px; padding: 6px 8px;
+    -moz-appearance: textfield;
+  }
+  .locked { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); padding: 6px 2px; white-space: nowrap; }
+  input[type=number]:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(61,191,160,0.2); }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  @media (max-width: 560px) {
+    .card-head, .card-body { padding-left: 16px; padding-right: 16px; }
+    input[type=number] { width: 70px; }
+  }
+
+  /* ---------------- Output tables ---------------- */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: right; padding: 9px 10px; font-size: 13px; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--grey);
+    font-weight: 800; border-bottom: 2px solid var(--line); padding-bottom: 8px;
+  }
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
+  td.lbl { font-weight: 500; }
+  td.lbl small { color: var(--grey); font-weight: 400; font-size: 11px; }
+  tr.total td { font-weight: 800; border-top: 2px solid var(--ink); border-bottom: none; padding-top: 11px; }
+  tr.total td.num { color: var(--teal-deep); font-size: 15px; }
+  tr.sub td { color: var(--grey); }
+  tr.cost td.num { color: var(--red); }
+  tr.spacer-row td { padding: 3px; border: none; }
+
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 420px) { .kpis { grid-template-columns: 1fr; } }
+  .kpi {
+    background: #fff; border-radius: var(--radius-card); border: 1px solid var(--line);
+    box-shadow: var(--shadow-card); padding: 18px 20px;
+  }
+  .kpi .k-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--grey); font-weight: 700; }
+  .kpi .k-val { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 2px; color: var(--teal-deep); }
+  .kpi .k-sub { font-size: 11px; color: var(--grey); font-weight: 500; }
+  @media (max-width: 560px) { .kpi .k-val { font-size: 24px; } .kpi { padding: 14px 16px; } }
+  .kpi.accent { background: var(--teal-deep); border-color: var(--teal-deep); }
+  .kpi.accent .k-label { color: rgba(255,255,255,0.7); }
+  .kpi.accent .k-val { color: #fff; }
+  .kpi.accent .k-sub { color: rgba(255,255,255,0.8); }
+
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
+  .pill.warn { background: #FEF3C7; color: #92400E; }
+  .pill.good { background: var(--teal-tint); color: var(--teal-deep); }
+  .pill.bad { background: #FEE2E2; color: #991B1B; }
+
+  /* ---------------- Revenue matrix ---------------- */
+  .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.matrix th, table.matrix td { text-align: center; padding: 4px; font-size: 12px; }
+  table.matrix th:first-child, table.matrix td:first-child { text-align: right; padding-right: 10px; }
+  table.matrix .corner { font-size: 10px; color: var(--grey); font-weight: 700; }
+  table.matrix .axis-h { background: var(--surface); font-weight: 700; padding: 8px 4px !important; line-height: 1.3; }
+  table.matrix .axis-h .shops-n { display: block; font-size: 13px; }
+  table.matrix .axis-h .shops-pct { display: block; font-size: 10px; color: var(--grey); font-weight: 500; }
+  table.matrix .axis-v { background: var(--surface); font-weight: 700; font-family: 'JetBrains Mono', monospace; padding-right: 10px !important; }
+  table.matrix .cell {
+    position: relative; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    color: #fff; border-radius: 6px; padding: 10px 6px !important; text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  table.matrix .cell.current { outline: 3px solid var(--ink); outline-offset: -3px; }
+  table.matrix .cell .tag {
+    display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 2px; opacity: 0.95;
+  }
+  @media (max-width: 560px) {
+    table.matrix th, table.matrix td { padding: 3px; font-size: 10px; }
+    table.matrix .cell { padding: 7px 3px !important; }
+    table.matrix .axis-h .shops-n { font-size: 11px; }
+    table.matrix .cell .tag { font-size: 8px; }
+  }
+
+  .intro-wrap { padding-bottom: 0; }
+  .intro .card-body { padding-top: 12px; }
+  .intro p, .intro li { font-size: 13.5px; line-height: 1.6; max-width: 78ch; margin: 0 0 10px; }
+  .intro ul { margin: 0 0 10px; padding-left: 18px; }
+  .intro li { margin-bottom: 6px; }
+  .note { font-size: 12px; color: var(--grey); line-height: 1.5; margin: 14px 22px 4px; }
+  .note strong { color: var(--ink); }
+
+  .axis-caption { font-size: 11px; color: var(--grey); font-weight: 600; margin: 4px 0 14px; }
+  .flag { font-size: 12.5px; color: var(--ink); background: #FEF9E7; border: 1px solid #F1E2A6; border-radius: 10px; padding: 12px 16px; margin: 6px 22px 16px; line-height: 1.5; }
+  .flag b { color: #92400E; }
+  .flag.good { background: var(--teal-tint); border-color: #BFE6D9; }
+  .flag.good b { color: var(--teal-deep); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Last Minute Local — Unit Economics Model</h1>
+      <p>Financial model · November 2026</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="preset-group">
+    <button class="btn active" data-view="launch">Launch Phase</button>
+    <button class="btn" data-view="rollout">Rollout Phase</button>
+  </div>
+  <div class="preset-group" id="scenarioGroup" hidden>
+    <span class="lbl">Scenario</span>
+    <button class="btn" data-preset="bear">Bear</button>
+    <button class="btn active" data-preset="base">Base</button>
+    <button class="btn" data-preset="bull">Bull</button>
+    <button class="btn ghost" id="resetBtn" style="margin-left:8px;">Reset</button>
+  </div>
+</div>
+
+<div class="wrap intro-wrap">
+  <div class="card intro">
+    <div class="card-head">
+      <span class="eyebrow">Start here</span>
+      <h2>How to use this model</h2>
+    </div>
+    <div class="card-body">
+      <p>The model has two views. Switch between them with the buttons at the top.</p>
+      <ul>
+        <li><strong>Launch Phase</strong> covers our first 20 months: how the £250k SEIS raise and the £500k EIS raise fund the product, the Brighton launch and our first 1,000 retailers, month by month.</li>
+        <li><strong>Rollout Phase</strong> shows the annual P&amp;L once we are established nationally. Use <strong>Bear</strong>, <strong>Base</strong> and <strong>Bull</strong> to switch between 5,000, 10,000 and 50,000 active shops.</li>
+      </ul>
+      <p>In the Rollout Phase you can change the yellow field, <strong>weekly commission per shop</strong>, and every figure updates. It starts at £5 a week, which is our 10% commission on one £50 sale per shop. Try £2.50: even then, the Bear case's 5,000 shops bring in £650k a year. Every other figure is fixed at our planning assumptions. Reset returns to the defaults.</p>
+      <p>The Launch Phase cash ledger leaves out all revenue, so it shows the worst case: how long the raised money lasts on its own.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- LAUNCH PHASE — SEIS £250k then EIS £500k, months 1-18, to ~1,000 retailers -->
+<!-- =============================================== -->
+<div class="wrap" id="launchView">
+
+  <div class="kpis" id="launchKpis"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Inputs</span>
+          <h2>Launch assumptions</h2>
+          <span class="hint">fixed planning assumptions</span>
+        </div>
+        <div class="card-body" id="launchInputs"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Output</span>
+          <h2>Stage summary</h2>
+        </div>
+        <div class="card-body">
+          <div class="matrix-wrap">
+            <table id="stageTable" class="stage-table"></table>
+          </div>
+        </div>
+        <div class="flag" id="runwayFlag"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Output</span>
+          <h2>Monthly cash ledger</h2>
+        </div>
+        <div class="card-body">
+          <p class="axis-caption">Cash balance after that month's raise (if any) and spend. Red means out of runway. <strong>Excludes any revenue</strong> &mdash; this is the pure cash-burn case, before a single pound of commission from onboarded retailers. The real picture should be healthier than this once revenue starts flowing.</p>
+          <div class="matrix-wrap">
+            <table class="matrix" id="ledgerTable"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- ROLLOUT PHASE — the existing Bear/Base/Bull scenario model -->
+<!-- =============================================== -->
+<div class="wrap" id="rolloutView" hidden>
+
+  <!-- KPI strip -->
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+
+    <!-- =============== ASSUMPTIONS =============== -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Inputs</span>
+          <h2>Assumptions</h2>
+          <span class="hint">yellow = editable</span>
+        </div>
+        <div class="card-body" id="inputs"></div>
+      </div>
+    </div>
+
+    <!-- =============== OUTPUTS =============== -->
+    <div>
+      <!-- Revenue matrix -->
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Output</span>
+          <h2>Revenue matrix</h2>
+        </div>
+        <div class="card-body">
+          <p class="axis-caption">Annual revenue (£) &nbsp;·&nbsp; Rows: commission / shop / week &nbsp;·&nbsp; Columns: active shops (% of the 320k UK indie high-street market)</p>
+          <div class="matrix-wrap">
+            <table class="matrix" id="matrixTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- P&L -->
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Output</span>
+          <h2>P&amp;L at national scale</h2>
+          <span class="hint" id="plBasis"></span>
+        </div>
+        <div class="card-body">
+          <table id="plTable"></table>
+        </div>
+        <div class="flag" id="tippingFlag"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------------- View switching ----------------
+document.querySelectorAll('.btn[data-view]').forEach(b => {
+  b.addEventListener('click', () => {
+    const v = b.dataset.view;
+    document.querySelectorAll('.btn[data-view]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('launchView').hidden = v !== 'launch';
+    document.getElementById('rolloutView').hidden = v !== 'rollout';
+    document.getElementById('scenarioGroup').hidden = v !== 'rollout';
+  });
+});
+
+// ---------------- Formatting helpers (shared by both views) ----------------
+const gbp = (n, dp=0) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+function gbpAbbr(n) {
+  const a = Math.abs(n);
+  if (a >= 1e9) return '£' + (n/1e9).toFixed(2) + 'bn';
+  if (a >= 1e6) return '£' + (n/1e6).toFixed(2) + 'M';
+  if (a >= 1e3) return '£' + (n/1e3).toFixed(0) + 'k';
+  return '£' + n.toFixed(0);
+}
+const pct = (n, dp=1) => n.toFixed(dp) + '%';
+const lockedValue = (f, v) =>
+  `<span class="locked">${f.pre || ''}${Number(v).toLocaleString('en-GB', { maximumFractionDigits: 2 })}${f.post || ''}</span>`;
+
+// ---------------- Launch Phase model ----------------
+const LAUNCH_FIELDS = [
+  { group: 'Stage 1 — SEIS £250k' },
+  { key: 'techAgencyBudget', label: 'Tech agency retainer',       sub: 'Stage 1 total — dev/DevOps safety net', pre: '£', val: 60000, step: 5000 },
+  { key: 'teamCost1',        label: 'Founder salaries',           sub: '£ / month combined, two founders', pre: '£', val: 8333, step: 500 },
+  { key: 'marketingBudget1', label: 'Marketing & outreach',       sub: 'Stage 1 total — flyers, digital, BID support', pre: '£', val: 40000, step: 2500 },
+  { key: 'duration1',        label: 'Stage 1 duration',           sub: 'months', val: 9, step: 1 },
+  { key: 'targetRetailers1', label: 'Retailers by end of Stage 1', val: 250, step: 10 },
+
+  { group: 'Bridge — fundraising gap' },
+  { key: 'gapMonths', label: 'Months between milestone and EIS landing', sub: 'founders + tech retainer keep running, no new marketing spend', val: 2, step: 1 },
+
+  { group: 'Stage 2 — EIS £500k' },
+  { key: 'launchEventCost', label: 'Brighton launch event',      sub: 'one-off', pre: '£', val: 40000, step: 5000 },
+  { key: 'marketingBudget2', label: 'Local marketing',            sub: 'Stage 2 total', pre: '£', val: 100000, step: 5000 },
+  { key: 'teamCost2',       label: 'Team cost',                   sub: '£ / month — founders + new hires', pre: '£', val: 11000, step: 500 },
+  { key: 'duration2',       label: 'Stage 2 duration',            sub: 'months', val: 9, step: 1 },
+  { key: 'targetRetailers2', label: 'Retailers by end of Stage 2', val: 1000, step: 10 },
+
+  { group: 'On-costs' },
+  { key: 'niPct', label: 'Employer NI & pension', sub: '% on top of salaries', post: '%', val: 15, step: 1 },
+
+  { group: 'Consumer scale' },
+  { key: 'brightonPop',     label: 'Brighton & Hove population', sub: 'addressable ceiling for a single-city launch', val: 280000, step: 10000 },
+  { key: 'penetrationPct1', label: 'App users — Stage 1 target', sub: '% of Brighton population', post: '%', val: 4, step: 1 },
+  { key: 'penetrationPct2', label: 'App users — Stage 2 target', sub: '% of Brighton population', post: '%', val: 10, step: 1 },
+];
+const LAUNCH_DEFAULTS = {};
+LAUNCH_FIELDS.forEach(f => { if (f.key) LAUNCH_DEFAULTS[f.key] = f.val; });
+let launchState = { ...LAUNCH_DEFAULTS };
+
+function renderLaunchInputs() {
+  const host = document.getElementById('launchInputs');
+  host.innerHTML = '';
+  LAUNCH_FIELDS.forEach(f => {
+    if (f.group) {
+      const g = document.createElement('div');
+      g.className = 'group-label';
+      g.textContent = f.group;
+      host.appendChild(g);
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'row';
+    const lab = document.createElement('label');
+    lab.innerHTML = f.label + (f.sub ? `<small>${f.sub}</small>` : '');
+    const cell = document.createElement('div');
+    cell.className = 'input-cell';
+    const pre = f.pre ? `<span class="pre">${f.pre}</span>` : '';
+    const post = f.post ? `<span class="post">${f.post}</span>` : '';
+    if (!f.editable) {
+      cell.innerHTML = lockedValue(f, launchState[f.key]);
+      row.appendChild(lab); row.appendChild(cell);
+      host.appendChild(row);
+      return;
+    }
+    cell.innerHTML = pre;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.step = f.step || 1; inp.value = launchState[f.key];
+    inp.id = `launch-${f.key}`;
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      launchState[f.key] = isNaN(v) ? 0 : v;
+      renderLaunchOutputs();
+    });
+    cell.appendChild(inp);
+    if (post) cell.insertAdjacentHTML('beforeend', post);
+    row.appendChild(lab); row.appendChild(cell);
+    host.appendChild(row);
+  });
+}
+
+function computeLaunch(s) {
+  const onCost = 1 + s.niPct/100;
+  const monthlyBurn1 = s.teamCost1 * onCost + s.techAgencyBudget / s.duration1 + s.marketingBudget1 / s.duration1;
+  const stage1Spend = monthlyBurn1 * s.duration1;
+  const gapBurn = s.teamCost1 * onCost + s.techAgencyBudget / s.duration1;
+  const gapSpend = gapBurn * s.gapMonths;
+  const retailersStage2 = Math.max(s.targetRetailers2 - s.targetRetailers1, 0);
+  const monthlyBurn2 = s.teamCost2 * onCost + s.marketingBudget2 / s.duration2;
+  const stage2Spend = s.launchEventCost + monthlyBurn2 * s.duration2;
+
+  const ledger = [];
+  let balance = 0;
+  const totalMonths = s.duration1 + s.gapMonths + s.duration2;
+  for (let m = 1; m <= totalMonths; m++) {
+    let raiseIn = 0, spend = 0, retailers, phase;
+    if (m <= s.duration1) {
+      if (m === 1) raiseIn = 250000;
+      spend = monthlyBurn1;
+      retailers = Math.round((s.targetRetailers1 / s.duration1) * m);
+      phase = 'Stage 1';
+    } else if (m <= s.duration1 + s.gapMonths) {
+      spend = gapBurn;
+      retailers = s.targetRetailers1;
+      phase = 'Bridge';
+    } else {
+      const m2 = m - s.duration1 - s.gapMonths;
+      if (m2 === 1) raiseIn = 500000;
+      spend = (m2 === 1 ? s.launchEventCost : 0) + monthlyBurn2;
+      retailers = Math.round(s.targetRetailers1 + (retailersStage2 / s.duration2) * m2);
+      phase = 'Stage 2';
+    }
+    balance += raiseIn - spend;
+    ledger.push({ month: m, raiseIn, spend, balance, retailers, phase });
+  }
+  const lowest = Math.min(...ledger.map(r => r.balance));
+  return { monthlyBurn1, stage1Spend, gapBurn, gapSpend, monthlyBurn2, stage2Spend, ledger, lowest, retailersStage2 };
+}
+
+function renderLaunchOutputs() {
+  const s = launchState;
+  const m = computeLaunch(s);
+  const stage1End = m.ledger[s.duration1 - 1];
+  const gapEnd = m.ledger[s.duration1 + s.gapMonths - 1];
+  const stage2End = m.ledger[m.ledger.length - 1];
+  const totalMonths = s.duration1 + s.gapMonths + s.duration2;
+
+  document.getElementById('launchKpis').innerHTML = `
+    <div class="kpi">
+      <div class="k-label">Stage 1 raise</div>
+      <div class="k-val">£250k</div>
+      <div class="k-sub">SEIS · ${gbp(m.monthlyBurn1,0)}/mo burn</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Stage 2 raise</div>
+      <div class="k-val">£500k</div>
+      <div class="k-sub">EIS · ${gbp(m.monthlyBurn2,0)}/mo burn</div>
+    </div>
+    <div class="kpi accent">
+      <div class="k-label">Lowest cash point</div>
+      <div class="k-val">${gbpAbbr(m.lowest)}</div>
+      <div class="k-sub">${m.lowest >= 0 ? 'Stays funded throughout' : 'Runway gap — see below'}</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Retailers at month ${totalMonths}</div>
+      <div class="k-val">${stage2End.retailers.toLocaleString('en-GB')}</div>
+      <div class="k-sub">Target ${s.targetRetailers2.toLocaleString('en-GB')} to hand off to Rollout Phase</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">App users needed</div>
+      <div class="k-val">${gbpAbbr(s.brightonPop * s.penetrationPct2/100).replace('£','')}</div>
+      <div class="k-sub">by month ${totalMonths}, ${s.penetrationPct2}% of Brighton</div>
+    </div>`;
+
+  const appUsers1 = Math.round(s.brightonPop * s.penetrationPct1/100);
+  const appUsers2 = Math.round(s.brightonPop * s.penetrationPct2/100);
+
+  document.getElementById('stageTable').innerHTML = `
+    <thead><tr><th>Stage</th><th>Raise</th><th>Total spend</th><th>Retailers</th><th>App users</th><th>Ending cash</th></tr></thead>
+    <tbody>
+      <tr><td class="lbl">Stage 1 <small>Months 1–${s.duration1}, SEIS</small></td><td class="num">£250k</td><td class="num">${gbpAbbr(m.stage1Spend)}</td><td class="num">${s.targetRetailers1.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers1).replace('£','')} <small>(${s.penetrationPct1}%)</small></td><td class="num">${gbpAbbr(stage1End.balance)}</td></tr>
+      <tr class="sub"><td class="lbl">Bridge <small>Months ${s.duration1+1}–${s.duration1+s.gapMonths}, waiting on EIS</small></td><td class="num">–</td><td class="num">${gbpAbbr(m.gapSpend)}</td><td class="num">${s.targetRetailers1.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers1).replace('£','')} <small>(${s.penetrationPct1}%)</small></td><td class="num">${gbpAbbr(gapEnd.balance)}</td></tr>
+      <tr><td class="lbl">Stage 2 <small>Months ${s.duration1+s.gapMonths+1}–${totalMonths}, EIS</small></td><td class="num">£500k</td><td class="num">${gbpAbbr(m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
+      <tr class="total"><td class="lbl">Total raised &amp; spent</td><td class="num">£750k</td><td class="num">${gbpAbbr(m.stage1Spend + m.gapSpend + m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
+    </tbody>`;
+
+  document.getElementById('runwayFlag').outerHTML = m.lowest >= 0
+    ? `<div class="flag good" id="runwayFlag"><b>Funded throughout:</b> cash balance never goes negative across both stages, even before Stage 2's raise lands.</div>`
+    : `<div class="flag" id="runwayFlag"><b>Runway gap:</b> cash balance dips to ${gbpAbbr(m.lowest)} before recovering. If retailer recruitment or the Stage 2 raise slips, this is where we run out of money first — worth a buffer or bridging plan.</div>`;
+
+  let html = '<thead><tr><th class="corner">Month</th>';
+  m.ledger.forEach(r => html += `<th class="axis-h">${r.month}</th>`);
+  html += '</tr></thead><tbody>';
+  html += '<tr><td class="axis-v">Phase</td>' + m.ledger.map(r => `<td class="cell" style="background:var(--surface);color:var(--grey);font-size:10px">${r.phase}</td>`).join('') + '</tr>';
+  html += '<tr><td class="axis-v">Raise in</td>' + m.ledger.map(r => `<td class="cell" style="background:${r.raiseIn ? 'var(--teal-deep)' : 'var(--surface)'};color:${r.raiseIn ? '#fff' : 'var(--grey)'}">${r.raiseIn ? gbpAbbr(r.raiseIn) : '–'}</td>`).join('') + '</tr>';
+  html += '<tr><td class="axis-v">Spend</td>' + m.ledger.map(r => `<td class="cell" style="background:var(--surface);color:var(--ink)">${gbpAbbr(r.spend)}</td>`).join('') + '</tr>';
+  html += '<tr><td class="axis-v">Cash balance</td>' + m.ledger.map(r => `<td class="cell" style="background:${r.balance < 0 ? '#EA816E' : 'var(--teal)'};color:#fff">${gbpAbbr(r.balance)}</td>`).join('') + '</tr>';
+  html += '<tr><td class="axis-v">Retailers</td>' + m.ledger.map(r => `<td class="cell" style="background:var(--surface);color:var(--ink)">${r.retailers}</td>`).join('') + '</tr>';
+  html += '</tbody>';
+  document.getElementById('ledgerTable').innerHTML = html;
+}
+
+renderLaunchInputs();
+renderLaunchOutputs();
+
+</script>
+<script>
+// ---------------- Model definition ----------------
+// Revenue is a flat weekly commission per shop × number of active shops — replaces the
+// earlier ATV/bookings/Deal-of-Day/alerts build-up. Bear/Base/Bull = 5k/10k/50k shops.
+const FIELDS = [
+  { group: 'Scenario revenue' },
+  { key: 'shops',      label: 'Active shops',              sub: 'this scenario', val: 10000, step: 500 },
+  { key: 'weeklyRate', label: 'Weekly commission / shop',   sub: 'e.g. 10% of one £50 sale a week', pre: '£', post: '/wk', val: 5, step: 0.5, editable: true },
+
+  { group: 'Reference market' },
+  { key: 'ukBiz',        label: 'UK target businesses', sub: 'for market-share %', val: 320000, step: 10000 },
+  { key: 'tippingPoint', label: 'Tipping point',         sub: 'notional break-even, pa', pre: '£', val: 500000, step: 10000 },
+  { key: 'consumerRatio', label: 'App users needed / shop', sub: 'Too Good To Go averages ~650-750 registered users per partner', val: 150, step: 10 },
+
+  { group: 'Costs · cost of sale (% of revenue)' },
+  { key: 'procPct',    label: 'Payment processing', post: '%', val: 3, step: 0.5 },
+  { key: 'infraPct',   label: 'Hosting & AI costs',  post: '%', val: 4, step: 0.5 },
+  { key: 'supportPct', label: 'Customer support',    post: '%', val: 3, step: 0.5 },
+
+  { group: 'Costs · operating (% of revenue)' },
+  { key: 'smPct',      label: 'Sales & marketing',  post: '%', val: 20, step: 1 },
+  { key: 'rdPct',      label: 'Product development', post: '%', val: 12, step: 1 },
+  { key: 'opsPct',     label: 'City ops / accounts',post: '%', val: 8, step: 1 },
+  { key: 'gaPct',      label: 'Admin & overheads',  post: '%', val: 7, step: 1 },
+];
+
+const PRESETS = {
+  bear: { shops: 5000,  smPct: 25, rdPct: 15, opsPct: 10, gaPct: 8 },
+  base: {}, // defaults defined inline below
+  bull: { shops: 50000, smPct: 18, rdPct: 9,  opsPct: 7,  gaPct: 6 },
+};
+// capture base defaults
+const BASE_DEFAULTS = {};
+FIELDS.forEach(f => { if (f.key) BASE_DEFAULTS[f.key] = f.val; });
+PRESETS.base = { ...BASE_DEFAULTS };
+
+let state = { ...BASE_DEFAULTS };
+
+// Fixed reference grid for the revenue matrix (independent of the live scenario inputs).
+const MATRIX_RATES = [2.5, 5, 10, 15];
+const MATRIX_SHOPS = [500, 1000, 5000, 10000, 20000, 50000, 100000];
+const MATRIX_TAGS = { 5000: 'Bear', 10000: 'Base', 50000: 'Bull' }; // all at £5/wk
+
+// ---------------- The model ----------------
+function compute(s) {
+  const annualRevPerShop = s.weeklyRate * 52;
+  const nationalRev = annualRevPerShop * s.shops;
+  const penetration = s.ukBiz > 0 ? s.shops / s.ukBiz * 100 : 0;
+
+  const procCost = nationalRev * s.procPct/100;
+  const infraCost = nationalRev * s.infraPct/100;
+  const supportCost = nationalRev * s.supportPct/100;
+  const cos = procCost + infraCost + supportCost;
+  const gp = nationalRev - cos;
+  const gmPct = nationalRev > 0 ? gp/nationalRev*100 : 0;
+
+  const sm = nationalRev * s.smPct/100;
+  const rd = nationalRev * s.rdPct/100;
+  const ops = nationalRev * s.opsPct/100;
+  const ga = nationalRev * s.gaPct/100;
+  const ebit = gp - sm - rd - ops - ga;
+  const ebitPct = nationalRev > 0 ? ebit/nationalRev*100 : 0;
+
+  const aboveTipping = nationalRev >= s.tippingPoint;
+
+  return { annualRevPerShop, nationalRev, penetration,
+    procCost, infraCost, supportCost, cos, gp, gmPct,
+    sm, rd, ops, ga, ebit, ebitPct, aboveTipping };
+}
+
+// ---------------- Render: inputs ----------------
+function renderInputs() {
+  const host = document.getElementById('inputs');
+  host.innerHTML = '';
+  FIELDS.forEach(f => {
+    if (f.group) {
+      const g = document.createElement('div');
+      g.className = 'group-label';
+      g.textContent = f.group;
+      host.appendChild(g);
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'row';
+    const lab = document.createElement('label');
+    lab.innerHTML = f.label + (f.sub ? `<small>${f.sub}</small>` : '');
+    const cell = document.createElement('div');
+    cell.className = 'input-cell';
+    const pre = f.pre ? `<span class="pre">${f.pre}</span>` : '';
+    const post = f.post ? `<span class="post">${f.post}</span>` : '';
+    if (!f.editable) {
+      cell.innerHTML = lockedValue(f, state[f.key]);
+      row.appendChild(lab); row.appendChild(cell);
+      host.appendChild(row);
+      return;
+    }
+    cell.innerHTML = pre;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.step = f.step || 1; inp.value = state[f.key];
+    inp.dataset.key = f.key;
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      state[f.key] = isNaN(v) ? 0 : v;
+      renderOutputs();
+    });
+    cell.appendChild(inp);
+    if (post) cell.insertAdjacentHTML('beforeend', post);
+    row.appendChild(lab); row.appendChild(cell);
+    host.appendChild(row);
+  });
+}
+
+// ---------------- Render: outputs ----------------
+function renderOutputs() {
+  const m = compute(state);
+
+  // KPIs
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi">
+      <div class="k-label">Active shops</div>
+      <div class="k-val">${state.shops.toLocaleString('en-GB')}</div>
+      <div class="k-sub">${pct(m.penetration,2)} of the ${(state.ukBiz/1000).toFixed(0)}k market</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Weekly commission / shop</div>
+      <div class="k-val">${gbp(state.weeklyRate,2)}</div>
+      <div class="k-sub">${gbp(m.annualRevPerShop,0)} / yr per shop</div>
+    </div>
+    <div class="kpi accent">
+      <div class="k-label">National ARR</div>
+      <div class="k-val">${gbpAbbr(m.nationalRev)}</div>
+      <div class="k-sub">${m.aboveTipping ? 'Above' : 'Below'} the ${gbpAbbr(state.tippingPoint)} tipping point</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">National EBIT</div>
+      <div class="k-val">${pct(m.ebitPct,0)}</div>
+      <div class="k-sub">${gbpAbbr(m.ebit)} operating profit</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">App users needed</div>
+      <div class="k-val">${gbpAbbr(state.shops * state.consumerRatio).replace('£','')}</div>
+      <div class="k-sub">${state.consumerRatio}/shop to give each shop a local audience</div>
+    </div>`;
+
+  // P&L
+  document.getElementById('plBasis').textContent = `${state.shops.toLocaleString('en-GB')} shops · ${gbpAbbr(m.nationalRev)} ARR`;
+  document.getElementById('plTable').innerHTML = `
+    <thead><tr><th>Line</th><th>% of rev</th><th>£ / year</th></tr></thead>
+    <tbody>
+      <tr><td class="lbl">Revenue</td><td class="num" style="color:var(--grey)">100%</td><td class="num">${gbpAbbr(m.nationalRev)}</td></tr>
+      <tr class="sub cost"><td class="lbl">Payment processing</td><td class="num" style="color:var(--grey)">${pct(state.procPct,1)}</td><td class="num">−${gbpAbbr(m.procCost)}</td></tr>
+      <tr class="sub cost"><td class="lbl">Hosting &amp; AI costs</td><td class="num" style="color:var(--grey)">${pct(state.infraPct,1)}</td><td class="num">−${gbpAbbr(m.infraCost)}</td></tr>
+      <tr class="sub cost"><td class="lbl">Customer support</td><td class="num" style="color:var(--grey)">${pct(state.supportPct,1)}</td><td class="num">−${gbpAbbr(m.supportCost)}</td></tr>
+      <tr class="total"><td class="lbl">Gross profit</td><td class="num">${pct(m.gmPct,0)}</td><td class="num">${gbpAbbr(m.gp)}</td></tr>
+      <tr class="cost"><td class="lbl">Sales &amp; marketing</td><td class="num" style="color:var(--grey)">${pct(state.smPct,0)}</td><td class="num">−${gbpAbbr(m.sm)}</td></tr>
+      <tr class="cost"><td class="lbl">Product development</td><td class="num" style="color:var(--grey)">${pct(state.rdPct,0)}</td><td class="num">−${gbpAbbr(m.rd)}</td></tr>
+      <tr class="cost"><td class="lbl">City ops / accounts</td><td class="num" style="color:var(--grey)">${pct(state.opsPct,0)}</td><td class="num">−${gbpAbbr(m.ops)}</td></tr>
+      <tr class="cost"><td class="lbl">Admin &amp; overheads</td><td class="num" style="color:var(--grey)">${pct(state.gaPct,0)}</td><td class="num">−${gbpAbbr(m.ga)}</td></tr>
+      <tr class="total"><td class="lbl">Operating profit (EBIT)</td><td class="num">${pct(m.ebitPct,0)}</td><td class="num">${gbpAbbr(m.ebit)}</td></tr>
+    </tbody>`;
+
+  document.getElementById('tippingFlag').outerHTML = m.aboveTipping
+    ? `<div class="flag good" id="tippingFlag"><b>Clears the tipping point:</b> this scenario's ${gbpAbbr(m.nationalRev)} ARR is above the ${gbpAbbr(state.tippingPoint)} notional break-even line.</div>`
+    : `<div class="flag" id="tippingFlag"><b>Below the tipping point:</b> this scenario's ${gbpAbbr(m.nationalRev)} ARR is short of the ${gbpAbbr(state.tippingPoint)} notional break-even line by ${gbpAbbr(state.tippingPoint - m.nationalRev)}.</div>`;
+
+  renderMatrix();
+  syncPresetButtons();
+}
+
+// ---------------- Revenue matrix ----------------
+function renderMatrix() {
+  const vals = MATRIX_RATES.map(rate => MATRIX_SHOPS.map(shops => rate * shops * 52));
+  let lo = Infinity, hi = -Infinity;
+  vals.forEach(row => row.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+  // Revenue spans two orders of magnitude (£65k-£78M), so scale the gradient
+  // logarithmically - a linear scale leaves almost every cell deep red except
+  // the very top corner, which buries the Bear/Base/Bull cells in red too.
+  const logLo = Math.log(lo), logHi = Math.log(hi);
+
+  let html = '<thead><tr><th class="corner">£/wk ↓ / shops →</th>';
+  MATRIX_SHOPS.forEach(shops => {
+    const sharePct = state.ukBiz > 0 ? (shops / state.ukBiz * 100) : 0;
+    html += `<th class="axis-h"><span class="shops-n">${shops.toLocaleString('en-GB')}</span><span class="shops-pct">${pct(sharePct,2)}</span></th>`;
+  });
+  html += '</tr></thead><tbody>';
+
+  MATRIX_RATES.forEach((rate, i) => {
+    html += `<tr><td class="axis-v">${gbp(rate,2)}pw</td>`;
+    MATRIX_SHOPS.forEach((shops, j) => {
+      const v = vals[i][j];
+      const t = logHi > logLo ? (Math.log(v) - logLo) / (logHi - logLo) : 0.5;
+      const tag = (rate === 5 && MATRIX_TAGS[shops]) ? `<span class="tag">${MATRIX_TAGS[shops]}</span>` : '';
+      const isCurrent = Math.abs(rate - state.weeklyRate) < 1e-9 && shops === state.shops;
+      html += `<td class="cell${isCurrent ? ' current' : ''}" style="background:${heat(t)}">${gbpAbbr(v)}${tag}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById('matrixTable').innerHTML = html;
+}
+// t in 0..1 : soft coral (low) -> amber -> teal (high)
+function heat(t) {
+  t = Math.max(0, Math.min(1, t));
+  if (t < 0.5) {
+    const k = t/0.5; // coral -> amber
+    return `rgb(${Math.round(234 + (245-234)*k)},${Math.round(129 + (158-129)*k)},${Math.round(110 + (11-110)*k)})`;
+  } else {
+    const k = (t-0.5)/0.5; // amber -> teal
+    return `rgb(${Math.round(245 + (61-245)*k)},${Math.round(158 + (191-158)*k)},${Math.round(11 + (160-11)*k)})`;
+  }
+}
+
+// ---------------- Presets ----------------
+function applyPreset(name) {
+  const p = PRESETS[name];
+  state = { ...BASE_DEFAULTS, ...p, weeklyRate: state.weeklyRate };
+  renderInputs();
+  renderOutputs();
+  document.querySelectorAll('.btn[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
+}
+function syncPresetButtons() {
+  let match = null;
+  for (const name of ['bear','base','bull']) {
+    const p = { ...BASE_DEFAULTS, ...PRESETS[name] };
+    if (Object.keys(p).every(k => k === 'weeklyRate' || Math.abs((state[k]??0) - p[k]) < 1e-9)) { match = name; break; }
+  }
+  document.querySelectorAll('.btn[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === match));
+}
+
+document.querySelectorAll('.btn[data-preset]').forEach(b => {
+  b.addEventListener('click', () => applyPreset(b.dataset.preset));
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state.weeklyRate = BASE_DEFAULTS.weeklyRate;
+  applyPreset('base');
+});
+
+// ---------------- Init ----------------
+renderInputs();
+renderOutputs();
+</script>
+</body>
+</html>

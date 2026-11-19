@@ -1,4 +1,14 @@
 {
-  "redirects": [{ "source": "/shoppers/", "destination": "/shoppers", "statusCode": 301 }],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/shoppers/", "destination": "/shoppers", "statusCode": 301 },
+    { "source": "/numbers/", "destination": "/numbers", "statusCode": 301 }
+  ],
+  "headers": [
+    { "source": "/numbers", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/numbers.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
+  "rewrites": [
+    { "source": "/numbers", "destination": "/numbers.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
