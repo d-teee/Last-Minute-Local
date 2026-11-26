@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Last Minute Local Pitch</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: fixed 1600x900 slides scaled to fit the window; stacked and reflowed on phones. Tokens match the landing pages. */
+:root{
+  --mint:#3FB894;--mint-bright:#7FE3C0;--mint-deep:#1f7a60;--ink:#071B16;--slate:#14312A;--slate-2:#1c3d34;
+  --chalk:#F4F6F4;--white:#fff;--line:#E2E7E4;--muted:#7C948C;--muted-ink:#4a5b56;--amber:#FFC24A;--ember:#FF5A1F;
+  --d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--ink);font-family:var(--b);-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:var(--m);font-variant-numeric:tabular-nums}
+
+/* stage */
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;padding:84px 104px 76px;display:none;flex-direction:column;background:var(--chalk);overflow:hidden}
+.slide.on{display:flex}
+.slide.dark{background:var(--ink);color:var(--chalk)}
+.slide.slate{background:var(--slate);color:var(--chalk)}
+
+/* type */
+.kick{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.dark .kick,.slate .kick{color:var(--mint-bright)}
+.display{font-family:var(--d);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.display em{font-style:normal;color:var(--mint-deep)}
+.dark .display em,.slate .display em{color:var(--mint-bright)}
+h1.display{font-size:96px}
+h2.display{font-size:68px;margin-top:16px;max-width:1300px}
+.lede{font-size:26px;line-height:1.45;color:var(--muted-ink);max-width:58ch}
+.dark .lede,.slate .lede{color:#a8bdb6}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:var(--muted)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.tag{font-size:22px;font-weight:600;color:var(--mint-deep)}
+.dark .tag,.slate .tag{color:var(--mint-bright)}
+
+/* chrome */
+.pin{display:inline-flex;align-items:center;gap:14px;font-family:var(--d);font-weight:700;font-size:30px;letter-spacing:-.02em}
+.brandmark{position:absolute;right:104px;bottom:40px;display:flex;align-items:center;gap:8px;font-family:var(--d);font-weight:700;font-size:17px;color:var(--muted)}
+.num{position:absolute;left:104px;bottom:40px;font-family:var(--m);font-size:20px;color:var(--muted-ink)}
+.dark .num,.slate .num{color:#a8bdb6}
+
+#nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:20;background:rgba(7,27,22,.78);backdrop-filter:blur(10px);border:1px solid rgba(127,227,192,.18);padding:8px 10px;border-radius:999px;color:var(--chalk);font-family:var(--m);font-size:13px;transition:opacity .3s}
+#nav button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--chalk)}
+#nav button:hover{background:rgba(127,227,192,.16)}
+#nav button:focus-visible{outline:2px solid var(--mint-bright)}
+#nav .count{min-width:56px;text-align:center}
+#nav.idle{opacity:.15}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--mint-bright);z-index:21;transition:width .35s}
+
+/* entrance (only in slideshow mode; content is visible at rest) */
+@media (prefers-reduced-motion:no-preference){
+  .deck .slide.on .rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .deck .slide.on .rise.d1{animation-delay:.08s}.deck .slide.on .rise.d2{animation-delay:.16s}.deck .slide.on .rise.d3{animation-delay:.24s}.deck .slide.on .rise.d4{animation-delay:.32s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* 1 declaration */
+.s1{justify-content:center;background:radial-gradient(circle at 82% 18%,rgba(63,184,148,.28),transparent 46%),var(--ink)}
+.s1 h1{margin-top:28px;max-width:880px}
+.s1 .lede{max-width:34ch}
+.s1 .phone{position:absolute;right:170px;top:160px;width:300px;border-radius:44px;border:10px solid #1c3d34;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(4deg)}
+.mid{justify-content:center}
+.src-abs{position:absolute;left:104px;bottom:72px}
+.s1 .lede{margin-top:30px}
+.s1 .stats{display:flex;gap:72px;margin-top:64px}
+.s1 .stat b{display:block;font-family:var(--d);font-size:64px;font-weight:700;letter-spacing:-.03em;color:var(--mint-bright)}
+.s1 .stat span{font-size:18px;color:#a8bdb6}
+.s1 .round{position:absolute;right:104px;top:84px;font-family:var(--m);font-size:15px;color:#a8bdb6;border:1px solid rgba(127,227,192,.3);padding:8px 14px;border-radius:999px}
+
+/* 2 problem */
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.photos figure{margin:0}
+.photos img{width:100%;height:330px;object-fit:cover;border-radius:14px}
+.photos figcaption{margin-top:14px;font-size:21px;font-weight:600}
+.s2 .closed{display:flex;align-items:baseline;gap:18px}
+.s2 .closed b{font-family:var(--d);font-size:44px;color:var(--ember);letter-spacing:-.02em}
+.s2 .closed span{font-size:20px;color:var(--muted-ink)}
+
+/* 3 AI buddy demo */
+.s3 .cols{display:grid;grid-template-columns:1fr 720px;gap:72px;margin-top:40px;align-items:start}
+.points{display:grid;gap:26px;margin-top:8px}
+.points div{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;font-size:25px;line-height:1.35}
+.points i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-family:var(--m);font-size:17px;font-weight:500}
+.demo{background:var(--ink);color:var(--chalk);border-radius:22px;padding:30px 34px;box-shadow:0 30px 60px -24px rgba(7,27,22,.45)}
+.demo-top{display:flex;justify-content:space-between;align-items:flex-start}
+.demo-top b{font-size:22px}
+.demo-top div span{display:block;color:#a8bdb6;font-size:16px;margin-top:4px}
+.live{font-family:var(--m);font-size:13px;color:var(--ink);background:var(--mint-bright);padding:5px 10px;border-radius:999px}
+.price-row{display:flex;align-items:baseline;gap:20px;margin-top:22px}
+.price{font-family:var(--m);font-size:76px;font-weight:500;letter-spacing:-.04em}
+.was{font-family:var(--m);font-size:24px;color:#7C948C;text-decoration:line-through}
+.off{font-family:var(--m);font-size:22px;color:var(--ink);background:var(--amber);padding:4px 10px;border-radius:8px}
+.left{margin-left:auto;font-family:var(--m);font-size:20px;color:var(--amber)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;align-items:end;height:150px;position:relative}
+.rung{border-radius:10px 10px 4px 4px;background:var(--slate-2);position:relative;transition:background .25s}
+.rung span{position:absolute;left:0;right:0;top:-26px;text-align:center;font-family:var(--m);font-size:15px;color:#a8bdb6}
+.rung.on{background:var(--mint)}
+.rung.on span{color:var(--mint-bright)}
+.rung.floor.on{background:var(--amber)}
+.rung.floor.on span{color:var(--amber)}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;font-family:var(--m);font-size:13px;color:#7C948C;text-align:center}
+.slider{margin-top:22px}
+.slider label{display:flex;justify-content:space-between;font-size:15px;color:#a8bdb6;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:pointer}
+.floorline{display:flex;justify-content:space-between;margin-top:14px;font-size:16px;color:#a8bdb6}
+.floorline b{color:var(--amber);font-family:var(--m);font-weight:500}
+
+/* 4 how it works */
+.s4 .flows{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.flow h3{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.flow ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.flow li{display:grid;grid-template-columns:36px 1fr;gap:14px;font-size:23px;align-items:center}
+.flow li i{font-style:normal;font-family:var(--m);font-size:15px;color:var(--mint-deep);border:1.5px solid var(--mint);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.dive{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.dive-card{display:grid;grid-template-columns:1fr 128px;gap:22px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dive-card video{width:100%;aspect-ratio:16/9;border-radius:10px;background:var(--ink);object-fit:cover;display:block}
+.dive-card .qr{text-align:center}
+.dive-card .qr img{width:112px;height:112px;margin:0 auto}
+.dive-card .qr a{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--mint-deep);text-decoration:none}
+.divehead{display:flex;align-items:baseline;gap:16px;margin-top:36px}
+.divehead b{font-family:var(--d);font-size:30px;letter-spacing:-.02em}
+.divehead span{font-size:18px;color:var(--muted-ink)}
+
+/* 5 proof + 6 market */
+.bigstats{display:grid;gap:48px;margin-top:56px}
+.bigstats.c3{grid-template-columns:repeat(3,1fr)}
+.bigstats.c4{grid-template-columns:repeat(4,1fr)}
+.bigstats b{display:block;font-family:var(--d);font-size:88px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--mint-deep)}
+.dark .bigstats b{color:var(--mint-bright)}
+.bigstats span{display:block;margin-top:12px;font-size:21px;line-height:1.4;color:var(--muted-ink)}
+.dark .bigstats span{color:#a8bdb6}
+.callout{margin-top:56px;border-left:5px solid var(--mint);padding:6px 0 6px 28px;font-family:var(--d);font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.15;max-width:1200px}
+.dark .callout{border-color:var(--mint-bright)}
+
+/* 7 quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.quote{background:var(--slate-2);border-radius:22px;padding:44px 44px 36px;display:flex;flex-direction:column}
+.quote p{font-family:var(--d);font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.quote p::before{content:"\201C";color:var(--mint-bright)}
+.quote p::after{content:"\201D";color:var(--mint-bright)}
+.quote .co{font:700 15px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mint-bright);margin-bottom:18px}
+.quote footer{margin-top:auto;padding-top:34px;font-size:19px;color:#a8bdb6}
+.quote footer b{display:block;color:var(--chalk);font-size:21px;margin-bottom:2px}
+
+/* 8 model */
+.model{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:44px}
+.card{border-radius:20px;padding:34px 36px;background:var(--white);border:1px solid var(--line)}
+.card.main{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.card .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.card.main .k{color:var(--ink);opacity:.7}
+.card h3{font-family:var(--d);font-size:38px;letter-spacing:-.02em;margin-top:10px}
+.card p{font-size:21px;line-height:1.45;margin-top:14px}
+.tiers{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.tiers span{font-family:var(--m);font-size:17px;background:rgba(7,27,22,.12);padding:8px 12px;border-radius:10px}
+.upside{display:grid;gap:14px}
+.upside .card{padding:22px 28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.upside .card h3{font-size:26px;margin:0}
+.upside .card p{margin:4px 0 0;font-size:17px;color:var(--muted-ink)}
+.upside .card b{font-family:var(--m);font-size:20px;font-weight:500;color:var(--mint-deep);white-space:nowrap}
+
+/* 9 numbers */
+.s9 .cols{display:grid;grid-template-columns:1fr 470px;gap:40px;margin-top:40px}
+.rate{display:flex;align-items:center;gap:24px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 26px}
+.rate .val{font-family:var(--m);font-size:44px;font-weight:500;min-width:150px}
+.rate .val small{font-size:18px;color:var(--muted)}
+.rate input{accent-color:var(--mint)}
+.rate p{font-size:15px;color:var(--muted-ink);min-width:170px}
+.scen{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.scen div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.scen div.base{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.scen .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.scen .base .k{color:var(--mint-bright)}
+.s9 .cols>div{min-width:0}
+.scen b{white-space:nowrap}
+.scen b small{font-size:.42em;letter-spacing:0;margin-left:2px;color:var(--muted-ink)}
+.scen .base b small{color:#a8bdb6}
+.upnote{font-size:16px;color:var(--muted-ink);margin:6px 0 0}
+.s5 .lede.tgtg{margin-top:16px;font-size:21px;max-width:70ch}
+.s5 .split{margin-top:30px}
+.scen div.moon{background:var(--chalk);border:2px dashed var(--mint)}
+.scen .moon .k{color:var(--mint-deep)}
+.scen b{display:block;font-family:var(--m);font-size:36px;font-weight:500;letter-spacing:-.03em;margin-top:12px}
+.scen span{display:block;font-size:16px;color:var(--muted-ink);margin-top:6px}
+.scen .base span{color:#a8bdb6}
+.scen .share{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:600;color:var(--mint-deep)!important}
+.scen .base .share{border-color:rgba(127,227,192,.25);color:var(--mint-bright)!important}
+.runway{background:var(--slate);color:var(--chalk);border-radius:20px;padding:30px 32px;display:flex;flex-direction:column}
+.runway .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-bright)}
+.runway h3{font-family:var(--d);font-size:34px;letter-spacing:-.02em;margin-top:10px;line-height:1.1}
+.runway svg{margin-top:18px;width:100%;height:auto}
+.runway p{font-size:16px;color:#a8bdb6;margin-top:12px;line-height:1.45}
+.runway .link{margin-top:auto;display:flex;align-items:center;gap:16px;padding-top:16px}
+.runway .link img{width:84px;height:84px;background:#fff;border-radius:8px;padding:4px}
+.runway .link a{color:var(--mint-bright);font-weight:600;font-size:17px}
+
+/* 10 go to market */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.step{border-radius:20px;padding:32px 34px;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.step.now{background:var(--mint);border-color:var(--mint)}
+.step .k{display:flex;justify-content:space-between;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.step.now .k{color:var(--ink)}
+.step h3{font-family:var(--d);font-size:42px;letter-spacing:-.025em;margin-top:14px}
+.step ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:20px;line-height:1.35}
+.step li{padding-left:22px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.step.now li::before{background:var(--ink)}
+.step .c4{margin-top:auto;padding-top:20px;font-weight:700;font-size:19px}
+
+/* 11 ask + team */
+.s11 .cols{display:grid;grid-template-columns:1fr 1fr 520px;gap:24px;margin-top:40px}
+.ask{background:var(--slate-2);border-radius:20px;padding:30px 32px}
+.ask.first{background:var(--mint);color:var(--ink)}
+.ask .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-bright)}
+.ask.first .k{color:var(--ink);opacity:.7}
+.ask b{display:block;font-family:var(--d);font-size:60px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.ask ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:19px;line-height:1.35}
+.ask li{padding-left:20px;position:relative}
+.ask li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--mint-bright)}
+.ask.first li::before{background:var(--ink)}
+.team{display:grid;gap:16px}
+.person{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.person img{width:96px;height:96px;border-radius:18px;object-fit:cover}
+.person img.steve{object-position:70% 40%}
+.person b{font-size:21px}
+.person em{font-style:normal;color:var(--mint-bright);font-weight:600;font-size:17px;margin-left:6px}
+.person p{font-size:16px;line-height:1.4;color:#a8bdb6;margin-top:4px}
+.agency{font-size:15px;color:#a8bdb6;border-top:1px solid rgba(127,227,192,.2);padding-top:14px}
+.close{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-top:28px;border-top:1px solid rgba(127,227,192,.2)}
+.close p{font-family:var(--d);font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;max-width:760px}
+.close p em{font-style:normal;color:var(--mint-bright)}
+.contact{text-align:right;font-size:18px;line-height:1.6;color:#a8bdb6}
+.contact b{color:var(--chalk)}
+.contact a{color:var(--mint-bright);text-decoration:none}
+
+/* appendix */
+.quad{position:relative;width:640px;height:440px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.quad::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--line)}
+.quad::after{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px solid var(--line)}
+.dot{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:1}
+.dot b{display:inline-block;background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:17px}
+.dot.us b{background:var(--mint);color:var(--ink);font-size:20px;padding:12px 24px}
+.dot span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.axis{font-family:var(--m);font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.apx .cols{display:grid;grid-template-columns:1fr 700px;gap:56px;margin-top:40px;align-items:center}
+.apx ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;font-size:22px}
+.apx li b{display:inline-block;min-width:200px;margin-right:12px}
+.sources{columns:2;column-gap:56px;margin-top:40px;font-size:18px;line-height:1.5}
+.sources p{break-inside:avoid;margin-bottom:16px}
+.sources b{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint-deep)}
+
+.print-only{display:none}
+.vposter{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.ph{position:relative;margin:0;border:2px dashed #a9bbb4;border-radius:18px;background:repeating-linear-gradient(45deg,rgba(124,148,140,.09) 0 12px,transparent 12px 24px);display:grid;place-items:center;overflow:hidden}
+.dark .ph,.slate .ph{border-color:#2f5a4e;background:repeating-linear-gradient(45deg,rgba(127,227,192,.06) 0 12px,transparent 12px 24px)}
+.ph::before{content:attr(data-label);font-family:var(--m);font-size:15px;line-height:1.5;color:var(--muted);text-align:center;padding:20px;max-width:32ch;white-space:pre-line}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph:has(img){border:0}
+.s5 .split{display:grid;grid-template-columns:1fr 500px;gap:64px;margin-top:48px;align-items:stretch}
+.s5 .split .bigstats{margin-top:0}
+.s5 .bigstats b{font-size:60px}
+.s5 .split .callout{margin-top:44px;font-size:34px}
+.s6 .split{display:grid;grid-template-columns:1fr 560px;gap:56px;margin-top:44px}
+.s6 .split .bigstats{margin-top:0;grid-template-columns:1fr 1fr;gap:36px 48px}
+.s6 .split .bigstats b{font-size:72px}
+.s6 .callout{margin-top:36px;font-size:32px}
+.s10 h2{max-width:880px}
+.s10 .ph{position:absolute;right:104px;top:70px;width:500px;height:196px}
+
+/* round 2 additions */
+.s1 .seelive{margin-top:44px;font-size:18px;color:#a8bdb6}
+.s1 .seelive a{color:var(--mint-bright);font-weight:600;text-decoration:none;margin:0 6px}
+.s2 .lede{margin-top:18px;font-size:23px;max-width:62ch}
+.s2 .photos{margin-top:32px}
+.s2 .photos img{height:290px}
+.flow h3 span{text-transform:none;letter-spacing:0;font-family:var(--d);font-size:26px;color:var(--ink);display:block;margin-top:6px;font-weight:700}
+.dash{margin-top:auto;margin-bottom:36px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px 34px}
+.dash h3{font-family:var(--d);font-size:30px;letter-spacing:-.02em}
+.dash p{font-size:19px;color:var(--muted-ink);margin-top:6px;line-height:1.4}
+.funnel{display:flex;gap:12px}
+.funnel div{background:var(--chalk);border-radius:14px;padding:12px 18px;min-width:118px}
+.funnel b{display:block;font-family:var(--m);font-size:30px;font-weight:500;color:var(--mint-deep)}
+.funnel span{font-size:14px;color:var(--muted-ink)}
+.funnel small{display:block;font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.s5d .lede{margin-top:16px}
+.dive2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.film{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.film video,.film .vposter{width:100%;aspect-ratio:16/9;border-radius:12px;background:var(--ink);object-fit:cover;display:block}
+.film a.print-only{position:relative;text-decoration:none}
+.film a.print-only::after{content:"\25B6  Play the film";position:absolute;left:18px;bottom:18px;background:var(--mint-bright);color:var(--ink);font-weight:700;font-size:18px;padding:10px 18px;border-radius:999px}
+.film .row{display:flex;align-items:center;gap:18px}
+.film .row img{width:76px;height:76px}
+.film .row b{display:block;font-family:var(--d);font-size:26px;letter-spacing:-.02em}
+.film .row a{font-size:17px;font-weight:600;color:var(--mint-deep);text-decoration:none}
+.diff{margin-top:20px;font-size:22px;color:#a8bdb6}
+.routes .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.routes ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.routes li{font-size:18px;font-weight:600;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.routes li.first{background:var(--mint);border-color:var(--mint)}
+.s8q .quote p{font-size:33px;line-height:1.2}
+.upside .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep);margin-bottom:-2px}
+.modelpanel{margin-top:28px;display:grid;grid-template-columns:100px 1fr auto;gap:28px;align-items:center;background:var(--mint);border-radius:22px;padding:22px 32px;text-decoration:none;color:var(--ink)}
+.modelpanel img{width:100px;height:100px;background:#fff;border-radius:10px;padding:5px}
+.modelpanel b{display:block;font-family:var(--d);font-size:38px;letter-spacing:-.025em;line-height:1.05}
+.modelpanel span{display:block;font-size:19px;margin-top:6px}
+.modelpanel i{font-style:normal;background:var(--ink);color:var(--chalk);font-weight:700;font-size:20px;padding:16px 26px;border-radius:999px;white-space:nowrap}
+.acq{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.acq .card{padding:28px 28px;display:flex;flex-direction:column}
+.acq .card.main{background:var(--mint)}
+.acq .card h3{font-size:28px;line-height:1.1;margin-top:10px}
+.acq .card p{font-size:18px;margin-top:12px;color:var(--muted-ink)}
+.acq .card.main p{color:var(--ink)}
+.acq .card .sum{margin-top:auto;padding-top:18px;font-family:var(--m);font-size:17px;color:var(--mint-deep)}
+.acq .card.main .sum{color:var(--ink)}
+.acqfoot{margin-top:auto;display:flex;gap:56px;align-items:flex-end}
+.acqfoot div b{display:block;font-family:var(--d);font-size:52px;letter-spacing:-.03em;color:var(--mint-deep)}
+.acqfoot div span{font-size:18px;color:var(--muted-ink)}
+.apx .explain{font-size:21px;line-height:1.45;color:var(--muted-ink);margin-top:18px;max-width:72ch}
+.quadwrap{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.yaxis{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;height:360px}
+
+/* phones and narrow windows: stack slides and reflow */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  body{overflow:auto;background:var(--chalk)}
+  #stage{position:static;width:auto;height:auto;transform:none!important}
+  #nav,#bar{display:none}
+  .slide{position:relative;display:flex;inset:auto;min-height:0;padding:56px max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px))}
+  .num,.brandmark{bottom:20px}.num{left:20px}.brandmark{right:20px}
+  h1.display{font-size:46px}h2.display{font-size:36px}
+  .lede{font-size:19px}
+  .kick{font-size:16px}.num{font-size:16px}
+  .s1 .round{position:static;align-self:flex-start;margin-bottom:24px}
+  .s1 .phone{display:none}
+  .src-abs{position:static;margin-top:24px}
+  .s1 .stats,.foot,.close,.demo-top,.price-row{flex-wrap:wrap;gap:20px 32px}
+  .s1 .stat b{font-size:40px}
+  .photos,.s3 .cols,.s4 .flows,.dive,.bigstats.c3,.bigstats.c4,.quotes,.model,.s9 .cols,.scen,.steps,.s11 .cols,.apx .cols{grid-template-columns:1fr;gap:20px}
+  .photos{grid-template-columns:1fr 1fr}
+  .photos img{height:180px}.photos figcaption{font-size:16px}
+  .points div,.flow li{font-size:18px}
+  .price{font-size:54px}
+  .dive-card{grid-template-columns:1fr;text-align:center}
+  .bigstats b{font-size:56px}.bigstats span{font-size:17px}
+  .callout,.quote p{font-size:26px}
+  .card h3{font-size:28px}.card p{font-size:17px}
+  .upside .card{grid-template-columns:1fr}
+  .rate{flex-wrap:wrap}
+  .step h3{font-size:32px}.step ul{font-size:17px}
+  .close p{font-size:26px}.contact{text-align:left}
+  .quad{width:100%;height:340px}
+  .sources{columns:1}
+  .s5 .split,.s6 .split{grid-template-columns:1fr}
+  .s5 .split .callout,.s6 .callout{font-size:24px}
+  .s5 .ph,.s6 .ph{height:220px}
+  .s10 .ph{position:static;width:100%;height:180px;margin-top:20px}
+  .s5 .bigstats b,.s6 .split .bigstats b{font-size:48px}
+  .s2 .closed{flex-wrap:wrap}
+  .s2 .photos img{height:180px}.s2 .lede{font-size:17px}
+  .flow h3 span{font-size:21px}
+  .dash{grid-template-columns:1fr;gap:18px;margin-bottom:0;margin-top:28px;padding:20px}
+  .dash h3{font-size:24px}.dash p{font-size:16px}
+  .funnel{flex-wrap:wrap}.funnel div{min-width:0;flex:1 1 40%}
+  .dive2,.acq{grid-template-columns:1fr;gap:20px}
+  .film .row b{font-size:21px}
+  .diff{font-size:17px}
+  .s8q .quote p{font-size:22px}
+  .modelpanel{grid-template-columns:1fr;gap:16px;padding:22px}
+  .modelpanel img{width:88px;height:88px}
+  .modelpanel b{font-size:28px}.modelpanel i{justify-self:start}
+  .acqfoot{flex-wrap:wrap;gap:20px 40px;margin-top:28px}.acqfoot div b{font-size:38px}
+  .apx li b{display:block;min-width:0}
+  .quadwrap{grid-template-columns:1fr}.yaxis{writing-mode:horizontal-tb;transform:none;height:auto}
+}
+
+/* PDF */
+@page{size:1600px 900px;margin:0}
+@media print{
+  body{overflow:visible;background:none}
+  #stage{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{position:relative;display:flex!important;width:1600px;height:900px;break-after:page;page-break-after:always}
+  #nav,#bar,.no-print{display:none!important}
+  .print-only{display:block}
+  .kick{font-size:26px}.num{font-size:26px}
+  .card .k,.scen .k,.step .k,.ask .k,.runway .k,.routes .k,.upside .k,.flow h3,.sources b{font-size:18px}
+  .src{font-size:18px}
+  .scen .k{font-size:14px;letter-spacing:.06em;white-space:normal;line-height:1.25}
+  .s9 .cols{margin-top:26px}.s9 .modelpanel{margin-top:18px;padding:16px 28px}
+  *{animation:none!important;transition:none!important}
+  .slide,.slide *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main id="stage" class="deck" aria-live="polite">
+
+<!-- 1 -->
+<section class="slide s1 dark on" id="slide-1" aria-label="Slide 1">
+  <span class="round">Seed round · 2026</span>
+  <span class="pin rise">
+    <svg viewBox="0 0 44 52" width="38" height="45" aria-hidden="true"><path d="M22 2.5c10.4 0 18.8 8.2 18.8 18.4 0 9.6-8.9 19.7-15.4 27.3a4.5 4.5 0 01-6.8 0C12.1 40.6 3.2 30.5 3.2 20.9 3.2 10.7 11.6 2.5 22 2.5Z" fill="#7FE3C0"/><circle cx="22" cy="21" r="10.4" fill="none" stroke="#071B16" stroke-width="3.6" stroke-dasharray="48 18" stroke-linecap="round" transform="rotate(-90 22 21)"/></svg>
+    Last Minute Local
+  </span>
+  <h1 class="display rise d1">Every independent retailer in Britain. <em>A brand new revenue stream.</em></h1>
+  <p class="lede rise d2">An AI-powered app that turns empty chairs, unbooked tables and unsold stock into same-day sales.</p>
+  <div class="stats rise d3">
+    <div class="stat"><b>320,000</b><span>UK retail businesses</span></div>
+    <div class="stat"><b>60 sec</b><span>to post an offer</span></div>
+    <div class="stat"><b>£0</b><span>to join, for retailers and shoppers</span></div>
+  </div>
+  <p class="seelive rise d4">See it live:<a href="https://lastminutelocal.co.uk/" target="_blank" rel="noopener">Retailer site ↗</a>·<a href="https://lastminutelocal.co.uk/shoppers" target="_blank" rel="noopener">Shopper site ↗</a></p>
+  <img class="phone rise d2" src="/site-assets/c2-feed.png" alt="The Last Minute Local app showing nearby deals">
+</section>
+
+<!-- 2 -->
+<section class="slide s2" id="slide-2" aria-label="Slide 2">
+  <span class="kick">The problem</span>
+  <h2 class="display">Every day, millions of pounds <em>disappear. Quietly.</em></h2>
+  <p class="lede">E-commerce giants, rising business rates and higher wage costs already squeeze every margin. Quiet hours finish the job.</p>
+  <div class="photos">
+    <figure class="rise"><img src="/site-assets/womens-hairdresser.jpg" alt="A hairdresser trimming a client's hair"><figcaption>An empty chair at 2pm.</figcaption></figure>
+    <figure class="rise d1"><img src="/pitch-assets/yoga.jpg" alt="A yoga class"><figcaption>A half-full 6pm class.</figcaption></figure>
+    <figure class="rise d2"><img src="/pitch-assets/trainers.jpg" alt="A pair of trainers"><figcaption>Last season's trainers.</figcaption></figure>
+    <figure class="rise d3"><img src="/pitch-assets/restaurant.jpg" alt="An empty restaurant"><figcaption>A Tuesday table for two.</figcaption></figure>
+  </div>
+  <div class="foot">
+    <p class="tag">Once the clock passes, that revenue is gone for good.</p>
+    <div class="closed"><b>13,479</b><span>UK shops closed in 2024.<br><span class="src">Centre for Retail Research</span></span></div>
+  </div>
+  <span class="num">02</span>
+</section>
+
+<!-- 3 -->
+<section class="slide s3" id="slide-3" aria-label="Slide 3">
+  <span class="kick">The AI Sales Buddy</span>
+  <h2 class="display">Set a price floor. <em>AI does the rest.</em></h2>
+  <div class="cols">
+    <div class="points">
+      <div class="rise"><i>1</i><span>Suggests the best opening discount and the best time to post.</span></div>
+      <div class="rise d1"><i>2</i><span>Deepens the discount as the clock runs down.</span></div>
+      <div class="rise d2"><i>3</i><span>Never goes below the price the retailer sets.</span></div>
+      <p class="tag rise d3" style="margin-top:20px">Airlines have priced like this for thirty years. Now the high street can.</p>
+    </div>
+    <div class="demo rise d1">
+      <div class="demo-top">
+        <div><b>Cut &amp; blow-dry</b><span>Willow Hair Studio · 0.4 mi</span></div>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="price-row">
+        <span class="price mono" id="dPrice">£31.50</span>
+        <span class="was">£35</span>
+        <span class="off" id="dOff">−10%</span>
+        <span class="left" id="dLeft">3h 00m left</span>
+      </div>
+      <div class="ladder" aria-hidden="true">
+        <div class="rung" style="height:24%"><span>−10%</span></div>
+        <div class="rung" style="height:48%"><span>−25%</span></div>
+        <div class="rung" style="height:72%"><span>−40%</span></div>
+        <div class="rung floor" style="height:96%"><span>−50% floor</span></div>
+      </div>
+      <div class="ticks"><span>3h left</span><span>2h left</span><span>1h left</span><span>15m left</span></div>
+      <div class="slider no-print">
+        <label for="clock"><span>Drag to move the clock</span><span class="mono" id="dClock">3:00 to go</span></label>
+        <input type="range" id="clock" min="0" max="180" value="0" step="1" aria-label="Time elapsed in the offer window">
+      </div>
+      <div class="floorline"><span>Retailer's floor, set once</span><b>£17.50</b></div>
+    </div>
+  </div>
+  <span class="num">03</span>
+</section>
+
+<!-- 4 -->
+<section class="slide s4" id="slide-4" aria-label="Slide 4">
+  <span class="kick">How it works</span>
+  <h2 class="display">Three taps to post. <em>One tap to claim.</em></h2>
+  <div class="flows">
+    <div class="flow rise"><h3>For retailers<span>A revenue rescue in three taps.</span></h3><ol><li><i>1</i>Snap a photo, or pick an empty slot from your Google or other calendar.</li><li><i>2</i>Set your lowest price and the end time.</li><li><i>3</i>Go live. Nearby shoppers get it instantly.</li></ol></div>
+    <div class="flow rise d1"><h3>For shoppers<span>A daily treasure hunt on their own high street.</span></h3><ol><li><i>1</i>Get an alert for a deal nearby.</li><li><i>2</i>Claim it with a small booking fee.</li><li><i>3</i>Show the QR code and pay the rest in store.</li></ol></div>
+  </div>
+  <div class="dash rise d2">
+    <div><h3>Every deal reports back.</h3><p>A simple dashboard shows how many local people viewed, clicked, claimed and bought. A true measure of local footfall.</p></div>
+    <div><div class="funnel"><div><b>412</b><span>viewed</span></div><div><b>96</b><span>clicked</span></div><div><b>18</b><span>claimed</span></div><div><b>17</b><span>bought</span></div></div><small style="display:block;font-size:12px;color:var(--muted);margin-top:6px;text-align:right">Illustrative example</small></div>
+  </div>
+  <span class="num">04</span>
+</section>
+
+<!-- 5 -->
+<section class="slide s5d" id="slide-5" aria-label="Slide 5">
+  <span class="kick">See it in action</span>
+  <h2 class="display">Take a <em>deep dive.</em></h2>
+  <p class="lede">View both the actual retailer and shopper onboarding websites, and their accompanying videos, below.</p>
+  <div class="dive2">
+    <div class="film rise">
+      <a class="print-only" href="https://lastminutelocal.co.uk/site-assets/lml-explainer.mp4" target="_blank" rel="noopener"><img class="vposter" src="/site-assets/lml-explainer-poster.jpg" alt="Play the retailer film"></a>
+      <video class="no-print" controls playsinline preload="none" poster="/site-assets/lml-explainer-poster.jpg"><source src="/site-assets/lml-explainer.mp4" type="video/mp4"><source src="/site-assets/lml-explainer.webm" type="video/webm"></video>
+      <div class="row"><img src="/pitch-assets/qr-retailers.svg" alt="QR code for the retailer site"><div><b>For retailers</b><a href="https://lastminutelocal.co.uk/" target="_blank" rel="noopener">lastminutelocal.co.uk ↗</a></div></div>
+    </div>
+    <div class="film rise d1">
+      <a class="print-only" href="https://lastminutelocal.co.uk/site-assets/lml-consumer-ad.mp4" target="_blank" rel="noopener"><img class="vposter" src="/site-assets/lml-consumer-ad-poster.jpg" alt="Play the shopper film"></a>
+      <video class="no-print" controls playsinline preload="none" poster="/site-assets/lml-consumer-ad-poster.jpg"><source src="/site-assets/lml-consumer-ad.mp4" type="video/mp4"><source src="/site-assets/lml-consumer-ad.webm" type="video/webm"></video>
+      <div class="row"><img src="/pitch-assets/qr-shoppers.svg" alt="QR code for the shopper site"><div><b>For shoppers</b><a href="https://lastminutelocal.co.uk/shoppers" target="_blank" rel="noopener">lastminutelocal.co.uk/shoppers ↗</a></div></div>
+    </div>
+  </div>
+  <span class="num">05</span>
+</section>
+
+<!-- 6 -->
+<section class="slide s5 dark mid" id="slide-6" aria-label="Slide 6">
+  <span class="kick">Proof the behaviour exists</span>
+  <h2 class="display">Too Good To Go proved it <em>with leftover food.</em></h2>
+  <p class="lede tgtg">Too Good To Go helps bakeries, cafés and food shops cut end-of-day waste by selling "surprise bags" of leftover food for about a third of the normal price, typically £3–£6. Shoppers don't know what's inside until they collect.</p>
+  <div class="split"><div>
+  <div class="bigstats c3">
+    <div class="rise"><b>120M+</b><span>registered users</span></div>
+    <div class="rise d1"><b>180,000+</b><span>active business partners</span></div>
+    <div class="rise d2"><b>20+</b><span>countries, from a standing start in 2016</span></div>
+  </div>
+  <p class="callout rise d3">We bring it to the whole high street, food included: restaurants, cafés, hair, beauty, fitness and retail.</p>
+  <p class="diff rise d4">They sell fixed-price surprise bags. We sell the real thing, priced live.</p>
+  </div>
+  <figure class="ph rise d2" data-label="IMAGE: Independent baker with tablet"><img src="/pitch-assets/boutique-owner.jpg" alt="An independent baker checking deals on a tablet" onerror="this.remove()"></figure>
+  </div>
+  <span class="src src-abs">Too Good To Go, company figures, 2026.</span>
+  <span class="num">06</span>
+</section>
+
+<!-- 7 -->
+<section class="slide s6 mid" id="slide-7" aria-label="Slide 7">
+  <span class="kick">The market</span>
+  <h2 class="display">320,000 retailers. <em>Many ways in.</em></h2>
+  <div class="split">
+  <div class="bigstats c4">
+    <div class="rise"><b>320k</b><span>UK retail businesses, before the wider service economy</span></div>
+    <div class="rise d1"><b>7,000</b><span>high streets across Great Britain</span></div>
+    <div class="rise d2"><b>345</b><span>Business Improvement Districts (BIDs): local partnerships that fund and promote their high streets, with c.140,000 member businesses</span></div>
+    <div class="routes rise d3"><span class="k">Our routes in</span><ul><li>BIDs</li><li>Chambers of Commerce</li><li>Trade associations</li><li>Local business networks</li></ul></div>
+  </div>
+  <figure class="ph rise d2" data-label="IMAGE: Brighton high street"><img src="/pitch-assets/brighton-street.jpg" alt="A busy Brighton high street" onerror="this.remove()"></figure>
+  </div>
+  <div class="foot"><span class="src">SumUp / ONS, 2024 · SumUp High Street Trend Report · British BIDs.</span></div>
+  <span class="num">07</span>
+</section>
+
+<!-- 8 -->
+<section class="slide s7 s8q slate mid" id="slide-8" aria-label="Slide 8">
+  <span class="kick">Early support</span>
+  <h2 class="display">People are <em>starting to talk.</em></h2>
+  <div class="quotes">
+    <blockquote class="quote rise" style="margin:0"><span class="co">Channel 4</span><p>We at Channel4 really do believe there is huge scope to work collaboratively as you move forward and we will match your Channel4 digital tv campaign investment £ for £ as a show of support.</p><footer><b>Nick Archer</b>Senior Client Lead, Channel 4 TV</footer></blockquote>
+    <blockquote class="quote rise d1" style="margin:0"><span class="co">BrilliantBrighton</span><p>LastMinuteLocal have created a sustainable… state-of-the-art platform with simple navigation… that could become a key feature in the revival of our town centre.</p><footer><b>Gavin Stewart</b>CEO, BrilliantBrighton (BID*, 500+ Brighton retailers)</footer></blockquote>
+  </div>
+  <p class="src src-abs" style="color:#8fa8a0">*BID: Business Improvement District, a local partnership of businesses that funds and promotes its high street. There are 345 in the UK.</p>
+  <span class="num">08</span>
+</section>
+
+<!-- 9 -->
+<section class="slide s8" id="slide-9" aria-label="Slide 9">
+  <span class="kick">Business model</span>
+  <h2 class="display">Free to join. <em>For retailers and shoppers.</em></h2>
+  <div class="model">
+    <div class="card main rise">
+      <span class="k">Primary · Commission</span>
+      <h3>A small booking fee on every completed sale.</h3>
+      <p>The shopper pays it in the app when they claim. They pay the retailer the rest in store, so we never hold the retailer's money.</p>
+      <div class="tiers"><span>10% under £100</span><span>7.5% £100–£200</span><span>5% over £200</span><span>£1 minimum</span></div>
+    </div>
+    <div class="upside">
+      <span class="k">Optional marketing tools</span>
+      <div class="card rise d1"><div><h3>Deal of the Day</h3><p>The top slot in a category.</p></div><b>£10 / day</b></div>
+      <div class="card rise d2"><div><h3>Walk-by alerts</h3><p>Switched on per shop. Pings opted-in shoppers as they pass the door.</p></div><b>£1 / day</b></div>
+      <p class="upnote">Deal alerts to shoppers who follow a category are free for every shop.</p>
+    </div>
+  </div>
+  <div class="foot"><p class="tag">Our numbers count commission only. Everything else is upside.</p></div>
+  <span class="num">09</span>
+</section>
+
+<!-- 10 -->
+<section class="slide s9" id="slide-10" aria-label="Slide 10">
+  <span class="kick">The numbers</span>
+  <h2 class="display"><span id="rateHead">£5</span> a week per shop. <em>That's all it takes.</em></h2>
+  <div class="cols">
+    <div>
+      <div class="rate rise">
+        <span class="val mono"><span id="rateVal">£5.00</span><small>/wk</small></span>
+        <input type="range" id="rate" class="no-print" min="2.5" max="15" step="0.5" value="5" aria-label="Weekly commission per shop" style="flex:1">
+        <p id="rateNote">10% of one £50 sale a week</p>
+      </div>
+      <div class="scen">
+        <div class="rise d1"><span class="k">Bear · 5,000 shops</span><b id="arrBear">£1.3M <small>ARR</small></b><span>32% EBIT</span><span class="share">Only 1.56% of UK retailers</span></div>
+        <div class="base rise d2"><span class="k">Base · 10,000 shops</span><b id="arrBase">£2.6M <small>ARR</small></b><span>43% EBIT</span><span class="share">Only 3.1% of UK retailers</span></div>
+        <div class="rise d3"><span class="k">Bull · 50,000 shops</span><b id="arrBull">£13M <small>ARR</small></b><span>50% EBIT</span><span class="share">Only 15.6% of UK retailers</span></div>
+        <div class="moon rise d4"><span class="k">Moonshot · 100,000</span><b id="arrMoon">£26M <small>ARR</small></b><span>The ultimate ambition</span><span class="share">31% of UK retailers</span></div>
+      </div>
+      <p class="src" style="margin-top:16px">Annual recurring revenue from commission only, once established nationally after the Series A. Even at £2.50 a week, the Bear case brings in £650k a year. Shares are of the UK's 320,000 retail businesses.</p>
+    </div>
+    <div class="runway rise d2">
+      <span class="k">Launch Phase · 20 months</span>
+      <h3>£1M never runs dry, even with zero revenue.</h3>
+      <svg viewBox="0 0 400 130" role="img" aria-label="Cash balance over 20 months: lowest point £31k in month 11, £327k left at month 20">
+        <line x1="0" y1="110" x2="400" y2="110" stroke="#2c5247"/>
+        <polyline fill="none" stroke="#7FE3C0" stroke-width="3" points="0,76 20,79 40,81 60,84 80,87 100,90 120,93 140,96 160,98 180,101 200,104 220,106 240,15 260,21 280,28 300,34 320,40 340,46 360,53 380,59 400,65"/>
+        <circle cx="220" cy="106" r="5" fill="#FFC24A"/>
+        <text x="196" y="126" fill="#FFC24A" font-family="DM Mono" font-size="12">£31k low</text>
+        <text x="0" y="66" fill="#a8bdb6" font-family="DM Mono" font-size="11">SEIS £250k</text>
+        <text x="250" y="11" fill="#a8bdb6" font-family="DM Mono" font-size="11">EIS £750k</text>
+        <text x="345" y="85" fill="#a8bdb6" font-family="DM Mono" font-size="11">£327k</text>
+      </svg>
+      <p>Worst case: no revenue counted at all, plus a two-month gap between the raises. Every paying shop lifts the line.</p>
+    </div>
+  </div>
+  <a class="modelpanel rise d3" href="https://lastminutelocal.co.uk/financials" target="_blank" rel="noopener">
+    <img src="/pitch-assets/qr-financials.svg" alt="QR code for the full financial model">
+    <div><b>Explore the full financial model</b><span>Every assumption, month by month · lastminutelocal.co.uk/financials</span></div>
+    <i>Open the model ↗</i>
+  </a>
+  <span class="num">10</span>
+</section>
+
+<!-- 11 -->
+<section class="slide s10" id="slide-11" aria-label="Slide 11">
+  <span class="kick">Go to market</span>
+  <h2 class="display">Brighton proves it. Sussex scales it. <em>Then the UK.</em></h2>
+  <figure class="ph" data-label="IMAGE: Independent high street"><img src="/pitch-assets/shopfront.jpg" alt="An independent high street" onerror="this.remove()"></figure>
+  <div class="steps">
+    <div class="step now rise"><span class="k"><span>Step 1 · SEIS</span><span>Months 1–9</span></span><h3>Brighton &amp; Hove</h3><ul><li>250 retailers, onboarded with BrilliantBrighton and the Chamber</li><li>280,000 people in one dense, independent city</li><li>Face-to-face onboarding, flyers and local digital</li></ul></div>
+    <div class="step rise d1"><span class="k"><span>Step 2 · EIS</span><span>Months 12–20</span></span><h3>Brighton deep, then Sussex</h3><ul><li>Brighton to 500 retailers, launched with "Brighton's Black Saturday"</li><li>500 more across 3–5 Sussex towns</li><li>Next town opens once Brighton passes its success tests</li></ul><p class="c4">Channel 4 matches our ad spend, pound for pound.</p></div>
+    <div class="step rise d2"><span class="k"><span>Step 3 · Series A</span><span>Year 2+</span></span><h3>The UK</h3><ul><li>Sussex data raises the Series A</li><li>BIDs*, Chambers of Commerce and trade bodies, town by town</li><li>The Brighton playbook, repeated city by city</li></ul></div>
+  </div>
+  <div class="foot"><p class="src">Collection first. Home delivery joins in a later phase.<br>*BID: Business Improvement District, a local partnership of businesses that funds and promotes its high street. There are 345 in the UK.</p></div>
+  <span class="num">11</span>
+</section>
+
+<!-- 12 -->
+<section class="slide s12" id="slide-12" aria-label="Slide 12">
+  <span class="kick">Shopper acquisition</span>
+  <h2 class="display">Every retailer we sign <em>brings their own shoppers.</em></h2>
+  <div class="acq">
+    <div class="card main rise"><span class="k">1 · Retailer-led</span><h3>Shops bring their regulars.</h3><p>Every retailer gets a window sticker, a QR code for the till and ready-made social posts.</p><span class="sum">250 shops × 44 shoppers = 11,000</span></div>
+    <div class="card rise d1"><span class="k">2 · Density first</span><h3>One town at a time.</h3><p>We fill one town before the next, so there's always a deal within a short walk.</p><span class="sum">Too Good To Go's playbook</span></div>
+    <div class="card rise d2"><span class="k">3 · Built to share</span><h3>Every deal is shareable.</h3><p>Deals share to WhatsApp with their live price. Invite a new friend and you both get booking-fee credit once they buy.</p><span class="sum">Rewards only when a friend buys</span></div>
+    <div class="card rise d3"><span class="k">4 · Paid and PR</span><h3>Launch loud.</h3><p>Local social, PR and the "Black Saturday" launch event, with Channel 4 TV matching our spend.</p><span class="sum">Channel 4: £ for £</span></div>
+  </div>
+  <div class="acqfoot">
+    <div><b>11,000</b><span>app users in Brighton by month 9</span></div>
+    <div><b>34,000</b><span>by month 20: 20,000 in Brighton, 14,000 across Sussex</span></div>
+    <div><b>£4–£13</b><span>of marketing per new user, rising as we scale</span></div>
+  </div>
+  <span class="num">12</span>
+</section>
+
+<!-- 13 -->
+<section class="slide s11 dark" id="slide-13" aria-label="Slide 13">
+  <span class="kick">The ask</span>
+  <h2 class="display">£250k now. £750k next. <em>Here's what it buys.</em></h2>
+  <div class="cols">
+    <div class="ask first rise"><span class="k">Now · SEIS</span><b>£250k</b><ul><li>Finished app with the AI Sales Buddy live</li><li>250 Brighton retailers</li><li>11,000 app users</li><li>Lean team: two founders plus a tech partner</li></ul></div>
+    <div class="ask rise d1"><span class="k">Next · EIS</span><b>£750k</b><ul><li>A big Brighton launch, with Channel 4 matching our TV spend</li><li>500 Brighton retailers, plus 500 across Sussex</li><li>34,000 app users</li><li>The data to raise our Series A</li></ul></div>
+    <div class="team rise d2">
+      <div class="person"><img class="steve" src="/pitch-assets/steve.jpg" alt="Steve Royal"><div><b>Steve Royal</b><em>Co-founder &amp; CEO</em><p>Exited founder. Built Mortgage Intelligence, acquired by Close Brothers PLC.</p></div></div>
+      <div class="person"><img src="/pitch-assets/dan.jpg" alt="Dan Turner"><div><b>Dan Turner</b><em>Co-founder &amp; CPO</em><p>13+ years shipping consumer products at Microsoft and BBC Studios. Leads product and our AI-assisted build.</p></div></div>
+      <p class="agency">Engineering and DevOps: specialist agency partner.</p>
+    </div>
+  </div>
+  <div class="close">
+    <p>The high street doesn't need saving. <em>It needs the right tools.</em></p>
+    <div class="contact"><b>Steve Royal</b><br><a href="mailto:steve@lastminutelocal.co.uk">steve@lastminutelocal.co.uk</a> · 07860 368877<br><a href="https://lastminutelocal.co.uk" target="_blank" rel="noopener">lastminutelocal.co.uk</a></div>
+  </div>
+</section>
+
+<!-- Appendix A -->
+<section class="slide apx" id="slide-14" aria-label="Appendix: competitive landscape">
+  <span class="kick">Appendix · Where we sit</span>
+  <h2 class="display">We work alongside booking platforms. <em>We don't compete with them.</em></h2>
+  <p class="explain">Fresha, Booksy and Treatwell are the booking systems many salons, gyms and clinics already use to manage appointments. LML is different: it fills the gaps at the last minute, and syncs with Google and other calendars so empty slots are quick to post.</p>
+  <div class="cols" style="margin-top:28px">
+    <ul>
+      <li><b>Fresha · Booksy · Treatwell</b>own booking and scheduling</li>
+      <li><b>Groupon</b>owns static, bulk discounting</li>
+      <li><b>Too Good To Go</b>owns surplus food</li>
+      <li><b style="color:var(--mint-deep)">Last Minute Local</b>owns real-time, AI-priced last-minute deals across the whole high street</li>
+    </ul>
+    <div class="quadwrap">
+      <span class="axis yaxis">One category · Every category →</span>
+      <div>
+        <div class="quad" style="height:360px">
+          <div class="dot" style="left:25%;top:28%"><b>Groupon</b><span>static, broad</span></div>
+          <div class="dot us" style="left:75%;top:28%"><b>LML</b><span>real-time, every category</span></div>
+          <div class="dot" style="left:25%;top:74%"><b>Fresha · Booksy</b><span>beauty and wellness bookings</span></div>
+          <div class="dot" style="left:75%;top:74%"><b>TGTG</b><span>real-time, food only</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px" class="axis"><span>Static discounts</span><span>Real-time pricing →</span></div>
+      </div>
+    </div>
+  </div>
+  <span class="num">A1</span>
+</section>
+
+<!-- Appendix B -->
+<section class="slide apx" id="slide-15" aria-label="Appendix: sources">
+  <span class="kick">Appendix · Sources</span>
+  <h2 class="display">Where the numbers <em>come from.</em></h2>
+  <div class="sources">
+    <p><b>Lost revenue</b>Illustrative: just £10 a day of unsold time or stock at each of 320,000 UK retailers is £3.2M a day.</p>
+    <p><b>Shop closures</b>13,479 UK store closures in 2024: Centre for Retail Research, December 2024.</p>
+    <p><b>Market size</b>320,000 UK retail businesses: SumUp / ONS, 2024. 7,000 high streets: SumUp High Street Trend Report.</p>
+    <p><b>BIDs</b>345 Business Improvement Districts with c.140,000 member businesses: British BIDs.</p>
+    <p><b>Too Good To Go</b>120M+ registered users, 180,000+ active partners, 20+ countries: Too Good To Go company figures, 2026.</p>
+    <p><b>Brighton and Sussex</b>Brighton &amp; Hove population 280,000; Brighton plus major Sussex towns 1.7M: ONS mid-year estimates.</p>
+    <p><b>Financial model</b>Rollout scenarios: 5,000 / 10,000 / 50,000 active shops at £5 a week commission. Launch Phase: £250k SEIS and £750k EIS over 20 months, excluding revenue. App users: 4% of Brighton by month 9; 34,000 across Brighton and Sussex by month 20. Brighton capped at 500 retailers, about 1 in 6 of the city's eligible businesses (estimate). Full model: lastminutelocal.co.uk/financials.</p>
+  </div>
+  <span class="num">A2</span>
+</section>
+
+</main>
+
+<nav id="nav" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span class="count" id="count">1 / 13</span>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const MAIN = 13;
+  const flowQuery = matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
+  let i = 0;
+
+  function fit() {
+    if (flowQuery.matches) { stage.style.transform = ''; return; }
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+  function show(n, fromHash) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    const label = i < MAIN ? `${i + 1} / ${MAIN}` : `A${i - MAIN + 1}`;
+    document.getElementById('count').textContent = label;
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    if (!fromHash) history.replaceState(null, '', '#slide-' + (i + 1));
+    if (slides[i].id === 'slide-3') autoplayDemo();
+    slides.forEach((s, k) => { if (k !== i) s.querySelectorAll('video').forEach(v => v.pause()); });
+  }
+  const fromHash = () => { const m = location.hash.match(/^#slide-(\d+)$/); return m ? +m[1] - 1 : 0; };
+
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  addEventListener('keydown', e => {
+    if (flowQuery.matches || e.target.tagName === 'INPUT' || e.target.tagName === 'VIDEO') return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(MAIN - 1);
+  });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tx === null || flowQuery.matches || e.target.tagName === 'INPUT') return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+  addEventListener('hashchange', () => show(fromHash(), true));
+
+  const nav = document.getElementById('nav'); let idle;
+  addEventListener('mousemove', () => { nav.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => nav.classList.add('idle'), 2500); });
+
+  // AI Sales Buddy demo: £35 service, retailer floor at 50% off.
+  const clock = document.getElementById('clock');
+  const steps = [{ t: 120, off: 10 }, { t: 60, off: 25 }, { t: 15, off: 40 }, { t: -1, off: 50 }];
+  const rungs = [...document.querySelectorAll('.rung')];
+  function renderDemo() {
+    const left = 180 - +clock.value;
+    const idx = steps.findIndex(s => left > s.t);
+    const off = steps[idx].off;
+    document.getElementById('dPrice').textContent = '£' + (35 * (1 - off / 100)).toFixed(2);
+    document.getElementById('dOff').textContent = '−' + off + '%';
+    const h = Math.floor(left / 60), m = String(left % 60).padStart(2, '0');
+    document.getElementById('dLeft').textContent = left === 0 ? 'Last call' : `${h}h ${m}m left`;
+    document.getElementById('dClock').textContent = `${h}:${m} to go`;
+    rungs.forEach((r, k) => r.classList.toggle('on', k <= idx));
+  }
+  let played = false, timer = null;
+  function autoplayDemo() {
+    if (played || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    played = true; clock.value = 0; renderDemo();
+    timer = setInterval(() => { clock.value = +clock.value + 3; renderDemo(); if (+clock.value >= 172) clearInterval(timer); }, 110);
+  }
+  clock.addEventListener('input', () => { clearInterval(timer); renderDemo(); });
+  renderDemo();
+
+  // Numbers: commission slider. EBIT % is fixed per scenario because every cost is a % of revenue.
+  const rate = document.getElementById('rate');
+  const fmt = v => v >= 1e6 ? '£' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : '£' + Math.round(v / 1e3) + 'k';
+  function renderRate() {
+    const r = +rate.value;
+    document.getElementById('rateVal').textContent = '£' + r.toFixed(2);
+    document.getElementById('rateHead').textContent = '£' + (r % 1 ? r.toFixed(2) : r);
+    document.getElementById('rateNote').textContent = `10% of £${(r * 10).toFixed(0)} in sales per shop, per week`;
+    [['arrBear', 5000], ['arrBase', 10000], ['arrBull', 50000], ['arrMoon', 100000]].forEach(([id, shops]) => {
+      document.getElementById(id).innerHTML = fmt(r * shops * 52) + ' <small>ARR</small>';
+    });
+  }
+  rate.addEventListener('input', renderRate);
+  renderRate();
+
+  addEventListener('resize', fit);
+  flowQuery.addEventListener('change', fit);
+  fit();
+  show(fromHash(), true);
+})();
+</script>
+</body>
+</html>

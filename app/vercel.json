@@ -1,14 +1,140 @@
 {
   "redirects": [
-    { "source": "/shoppers/", "destination": "/shoppers", "statusCode": 301 },
-    { "source": "/numbers/", "destination": "/numbers", "statusCode": 301 }
+    {
+      "source": "/shoppers/",
+      "destination": "/shoppers",
+      "statusCode": 301
+    },
+    {
+      "source": "/numbers",
+      "destination": "/financials",
+      "statusCode": 301
+    },
+    {
+      "source": "/numbers/",
+      "destination": "/financials",
+      "statusCode": 301
+    },
+    {
+      "source": "/numbers.html",
+      "destination": "/financials",
+      "statusCode": 301
+    },
+    {
+      "source": "/financials/",
+      "destination": "/financials",
+      "statusCode": 301
+    },
+    {
+      "source": "/pitch/",
+      "destination": "/pitch",
+      "statusCode": 301
+    },
+    {
+      "source": "/summary/",
+      "destination": "/summary",
+      "statusCode": 301
+    }
   ],
   "headers": [
-    { "source": "/numbers", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/numbers.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/financials",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/financials.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/pitch",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/pitch.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/summary",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/summary.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/last-minute-local-pitch.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/last-minute-local-summary.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/pitch-assets/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ],
   "rewrites": [
-    { "source": "/numbers", "destination": "/numbers.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/financials",
+      "destination": "/financials.html"
+    },
+    {
+      "source": "/pitch",
+      "destination": "/pitch.html"
+    },
+    {
+      "source": "/summary",
+      "destination": "/summary.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

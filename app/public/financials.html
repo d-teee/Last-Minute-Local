@@ -245,7 +245,7 @@
     <div class="card-body">
       <p>The model has two views. Switch between them with the buttons at the top.</p>
       <ul>
-        <li><strong>Launch Phase</strong> covers our first 20 months: how the £250k SEIS raise and the £500k EIS raise fund the product, the Brighton launch and our first 1,000 retailers, month by month.</li>
+        <li><strong>Launch Phase</strong> covers our first 20 months: how the £250k SEIS raise and the £750k EIS raise fund the product, a big Brighton launch, the Sussex rollout and our first 1,000 retailers, month by month.</li>
         <li><strong>Rollout Phase</strong> shows the annual P&amp;L once we are established nationally. Use <strong>Bear</strong>, <strong>Base</strong> and <strong>Bull</strong> to switch between 5,000, 10,000 and 50,000 active shops.</li>
       </ul>
       <p>In the Rollout Phase you can change the yellow field, <strong>weekly commission per shop</strong>, and every figure updates. It starts at £5 a week, which is our 10% commission on one £50 sale per shop. Try £2.50: even then, the Bear case's 5,000 shops bring in £650k a year. Every other figure is fixed at our planning assumptions. Reset returns to the defaults.</p>
@@ -255,7 +255,7 @@
 </div>
 
 <!-- =============================================== -->
-<!-- LAUNCH PHASE — SEIS £250k then EIS £500k, months 1-18, to ~1,000 retailers -->
+<!-- LAUNCH PHASE — SEIS £250k then EIS £750k, months 1-18, to ~1,000 retailers -->
 <!-- =============================================== -->
 <div class="wrap" id="launchView">
 
@@ -389,17 +389,17 @@ const LAUNCH_FIELDS = [
   { key: 'teamCost1',        label: 'Founder salaries',           sub: '£ / month combined, two founders', pre: '£', val: 8333, step: 500 },
   { key: 'marketingBudget1', label: 'Marketing & outreach',       sub: 'Stage 1 total — flyers, digital, BID support', pre: '£', val: 40000, step: 2500 },
   { key: 'duration1',        label: 'Stage 1 duration',           sub: 'months', val: 9, step: 1 },
-  { key: 'targetRetailers1', label: 'Retailers by end of Stage 1', val: 250, step: 10 },
+  { key: 'targetRetailers1', label: 'Retailers by end of Stage 1', sub: 'Brighton & Hove', val: 250, step: 10 },
 
   { group: 'Bridge — fundraising gap' },
   { key: 'gapMonths', label: 'Months between milestone and EIS landing', sub: 'founders + tech retainer keep running, no new marketing spend', val: 2, step: 1 },
 
-  { group: 'Stage 2 — EIS £500k' },
+  { group: 'Stage 2 — EIS £750k' },
   { key: 'launchEventCost', label: 'Brighton launch event',      sub: 'one-off', pre: '£', val: 40000, step: 5000 },
-  { key: 'marketingBudget2', label: 'Local marketing',            sub: 'Stage 2 total', pre: '£', val: 100000, step: 5000 },
+  { key: 'marketingBudget2', label: 'Local marketing',            sub: 'Stage 2 total, about two-thirds Brighton. Half on Channel 4, which matches it £ for £ (match not counted here)', pre: '£', val: 300000, step: 5000 },
   { key: 'teamCost2',       label: 'Team cost',                   sub: '£ / month — founders + new hires', pre: '£', val: 11000, step: 500 },
   { key: 'duration2',       label: 'Stage 2 duration',            sub: 'months', val: 9, step: 1 },
-  { key: 'targetRetailers2', label: 'Retailers by end of Stage 2', val: 1000, step: 10 },
+  { key: 'targetRetailers2', label: 'Retailers by end of Stage 2', sub: '500 in Brighton (our cap) + 500 across 3–5 Sussex towns', val: 1000, step: 10 },
 
   { group: 'On-costs' },
   { key: 'niPct', label: 'Employer NI & pension', sub: '% on top of salaries', post: '%', val: 15, step: 1 },
@@ -407,7 +407,8 @@ const LAUNCH_FIELDS = [
   { group: 'Consumer scale' },
   { key: 'brightonPop',     label: 'Brighton & Hove population', sub: 'addressable ceiling for a single-city launch', val: 280000, step: 10000 },
   { key: 'penetrationPct1', label: 'App users — Stage 1 target', sub: '% of Brighton population', post: '%', val: 4, step: 1 },
-  { key: 'penetrationPct2', label: 'App users — Stage 2 target', sub: '% of Brighton population', post: '%', val: 10, step: 1 },
+  { key: 'stage2Pop',       label: 'Brighton + Sussex towns population', sub: 'Stage 2 catchment', val: 1700000, step: 50000 },
+  { key: 'penetrationPct2', label: 'App users — Stage 2 target', sub: '% of Brighton + Sussex population', post: '%', val: 2, step: 0.5 },
 ];
 const LAUNCH_DEFAULTS = {};
 LAUNCH_FIELDS.forEach(f => { if (f.key) LAUNCH_DEFAULTS[f.key] = f.val; });
@@ -480,7 +481,7 @@ function computeLaunch(s) {
       phase = 'Bridge';
     } else {
       const m2 = m - s.duration1 - s.gapMonths;
-      if (m2 === 1) raiseIn = 500000;
+      if (m2 === 1) raiseIn = 750000;
       spend = (m2 === 1 ? s.launchEventCost : 0) + monthlyBurn2;
       retailers = Math.round(s.targetRetailers1 + (retailersStage2 / s.duration2) * m2);
       phase = 'Stage 2';
@@ -508,7 +509,7 @@ function renderLaunchOutputs() {
     </div>
     <div class="kpi">
       <div class="k-label">Stage 2 raise</div>
-      <div class="k-val">£500k</div>
+      <div class="k-val">£750k</div>
       <div class="k-sub">EIS · ${gbp(m.monthlyBurn2,0)}/mo burn</div>
     </div>
     <div class="kpi accent">
@@ -523,20 +524,20 @@ function renderLaunchOutputs() {
     </div>
     <div class="kpi">
       <div class="k-label">App users needed</div>
-      <div class="k-val">${gbpAbbr(s.brightonPop * s.penetrationPct2/100).replace('£','')}</div>
-      <div class="k-sub">by month ${totalMonths}, ${s.penetrationPct2}% of Brighton</div>
+      <div class="k-val">${gbpAbbr(s.stage2Pop * s.penetrationPct2/100).replace('£','')}</div>
+      <div class="k-sub">by month ${totalMonths}, ${s.penetrationPct2}% of Brighton + Sussex</div>
     </div>`;
 
   const appUsers1 = Math.round(s.brightonPop * s.penetrationPct1/100);
-  const appUsers2 = Math.round(s.brightonPop * s.penetrationPct2/100);
+  const appUsers2 = Math.round(s.stage2Pop * s.penetrationPct2/100);
 
   document.getElementById('stageTable').innerHTML = `
     <thead><tr><th>Stage</th><th>Raise</th><th>Total spend</th><th>Retailers</th><th>App users</th><th>Ending cash</th></tr></thead>
     <tbody>
-      <tr><td class="lbl">Stage 1 <small>Months 1–${s.duration1}, SEIS</small></td><td class="num">£250k</td><td class="num">${gbpAbbr(m.stage1Spend)}</td><td class="num">${s.targetRetailers1.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers1).replace('£','')} <small>(${s.penetrationPct1}%)</small></td><td class="num">${gbpAbbr(stage1End.balance)}</td></tr>
+      <tr><td class="lbl">Stage 1 <small>Months 1–${s.duration1}, SEIS, Brighton</small></td><td class="num">£250k</td><td class="num">${gbpAbbr(m.stage1Spend)}</td><td class="num">${s.targetRetailers1.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers1).replace('£','')} <small>(${s.penetrationPct1}%)</small></td><td class="num">${gbpAbbr(stage1End.balance)}</td></tr>
       <tr class="sub"><td class="lbl">Bridge <small>Months ${s.duration1+1}–${s.duration1+s.gapMonths}, waiting on EIS</small></td><td class="num">–</td><td class="num">${gbpAbbr(m.gapSpend)}</td><td class="num">${s.targetRetailers1.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers1).replace('£','')} <small>(${s.penetrationPct1}%)</small></td><td class="num">${gbpAbbr(gapEnd.balance)}</td></tr>
-      <tr><td class="lbl">Stage 2 <small>Months ${s.duration1+s.gapMonths+1}–${totalMonths}, EIS</small></td><td class="num">£500k</td><td class="num">${gbpAbbr(m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
-      <tr class="total"><td class="lbl">Total raised &amp; spent</td><td class="num">£750k</td><td class="num">${gbpAbbr(m.stage1Spend + m.gapSpend + m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
+      <tr><td class="lbl">Stage 2 <small>Months ${s.duration1+s.gapMonths+1}–${totalMonths}, EIS, Brighton + Sussex</small></td><td class="num">£750k</td><td class="num">${gbpAbbr(m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
+      <tr class="total"><td class="lbl">Total raised &amp; spent</td><td class="num">£1M</td><td class="num">${gbpAbbr(m.stage1Spend + m.gapSpend + m.stage2Spend)}</td><td class="num">${s.targetRetailers2.toLocaleString('en-GB')}</td><td class="num">${gbpAbbr(appUsers2).replace('£','')} <small>(${s.penetrationPct2}%)</small></td><td class="num">${gbpAbbr(stage2End.balance)}</td></tr>
     </tbody>`;
 
   document.getElementById('runwayFlag').outerHTML = m.lowest >= 0
