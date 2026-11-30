@@ -34,6 +34,11 @@
       "source": "/summary/",
       "destination": "/summary",
       "statusCode": 301
+    },
+    {
+      "source": "/summary-full/",
+      "destination": "/summary-full",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -117,6 +122,33 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/summary-full",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/summary-full.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/last-minute-local-summary-full.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -131,6 +163,10 @@
     {
       "source": "/summary",
       "destination": "/summary.html"
+    },
+    {
+      "source": "/summary-full",
+      "destination": "/summary-full.html"
     },
     {
       "source": "/(.*)",
