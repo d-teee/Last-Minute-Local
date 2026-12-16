@@ -22,21 +22,21 @@ body{background:#dfe5e2;color:var(--ink);font-family:var(--b);-webkit-font-smoot
 h1,h2,p{margin:0}
 a{color:inherit}
 .sheet{width:210mm;min-height:297mm;margin:28px auto;background:var(--chalk);box-shadow:0 24px 60px -30px rgba(7,27,22,.45);display:flex;flex-direction:column;overflow:hidden}
-.hd{background:radial-gradient(circle at 88% 0%,rgba(63,184,148,.32),transparent 55%),var(--ink);color:var(--chalk);padding:22px 30px 22px}
+.hd{background:radial-gradient(circle at 88% 0%,rgba(63,184,148,.32),transparent 55%),var(--ink);color:var(--chalk);padding:20px 30px 18px}
 .hd-top{display:flex;justify-content:space-between;align-items:center}
 .pin{display:inline-flex;align-items:center;gap:8px;font:700 16px/1 var(--d);letter-spacing:-.02em}
 .es{text-align:right;display:grid;gap:4px}
 .es b{font:700 19px/1 var(--d);letter-spacing:-.01em;color:var(--mint-bright)}
 .es span{font:500 10px/1 var(--m);color:#a8bdb6}
-.hd h1{font:700 28px/1.05 var(--d);letter-spacing:-.035em;margin-top:16px;max-width:165mm}
+.hd h1{font:700 28px/1.05 var(--d);letter-spacing:-.035em;margin-top:14px;max-width:165mm}
 .hd h1 em{font-style:normal;color:var(--mint-bright)}
 .lede{font-size:12px;line-height:1.5;color:#c6d6d1;margin-top:10px;max-width:168mm}
 .lede+.lede{margin-top:6px}
-.bd{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:24px 30px 0;flex:1}
-.col{display:flex;flex-direction:column;gap:18px}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:20px 30px 0;flex:1}
+.col{display:flex;flex-direction:column;gap:12px}
 .sec h2{font:700 10px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep);margin-bottom:6px}
-.sec p{font-size:11.5px;line-height:1.58;color:#26332f}
-.sec p+p{margin-top:8px}
+.sec p{font-size:11.2px;line-height:1.52;color:#26332f}
+.sec p+p{margin-top:6px}
 .fig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .fig div{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:7px 8px}
 .fig b{display:block;font:700 17px/1 var(--d);letter-spacing:-.03em;color:var(--mint-deep)}
@@ -46,14 +46,25 @@ a{color:inherit}
 .ask .amt{font:700 26px/1 var(--d);letter-spacing:-.03em;color:var(--mint-bright);margin:2px 0 6px}
 .ask .amt small{font:500 11px/1 var(--m);color:#a8bdb6;margin-left:6px;letter-spacing:0}
 .ask p{color:#dbe6e2}
-.see{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 30px 0}
+.ask .hl{font:700 14px/1.15 var(--d);letter-spacing:-.02em;color:var(--white);margin:2px 0 6px}
+.mk{display:grid;gap:5px;margin-top:8px}
+.mk p{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:baseline;font-size:10.6px;line-height:1.45}
+.mk p+p{margin-top:0}
+.mk i{font:500 9px/1 var(--m);font-style:normal;color:var(--mint-deep);letter-spacing:.06em;background:var(--white);border:1px solid var(--line);border-radius:5px;padding:3px 0;text-align:center}
+.mk b{font-family:var(--d);font-size:12.5px;letter-spacing:-.02em;color:var(--ink)}
+.notes{margin:10px 30px 0;font-size:8.2px;line-height:1.45;color:var(--muted)}
+.see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 30px 0}
 .see-h{grid-column:1/-1;font:700 10px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
-.film{display:grid;grid-template-columns:96px 1fr 46px;gap:10px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:7px;text-decoration:none}
-.film img.poster{width:96px;height:54px;object-fit:cover;border-radius:7px;display:block}
+.film{display:grid;grid-template-columns:62px 1fr 42px;gap:8px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:7px;text-decoration:none}
+.film img.poster,.film .poster{width:62px;height:52px;object-fit:cover;border-radius:7px;display:block}
+.film>div{min-width:0}
 .film .t{font:700 12px/1.15 var(--d)}
-.film .u{font:500 9.5px/1.3 var(--m);color:var(--mint-deep);margin-top:3px}
+.film .u{font:500 7.8px/1.35 var(--m);color:var(--mint-deep);margin-top:3px;letter-spacing:-.02em}
+sup{line-height:0;font-size:.7em}
 .film .play{font-size:9.5px;color:var(--muted-ink);margin-top:2px}
-.film img.qr{width:46px;height:46px}
+.film img.qr{width:42px;height:42px}
+.film .poster.num{background:radial-gradient(circle at 80% 0%,rgba(63,184,148,.4),transparent 60%),var(--ink);border-radius:7px;display:grid;place-content:center;text-align:center;color:var(--mint-bright);font:700 15px/1 var(--d);letter-spacing:-.03em}
+.film .poster.num small{display:block;font:500 7.5px/1.2 var(--m);color:#a8bdb6;letter-spacing:0;margin-top:3px}
 .ft{margin:14px 30px 0;padding:10px 0 16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end}
 .ft .close{font:700 13px/1.15 var(--d);letter-spacing:-.02em;max-width:95mm}
 .ft .close em{font-style:normal;color:var(--mint-deep)}
@@ -67,8 +78,9 @@ a{color:inherit}
   .bd,.see{grid-template-columns:1fr;padding-left:18px;padding-right:18px}
   .col,.bd{gap:18px}
   .sec h2,.see-h{font-size:11px}.sec p{font-size:15px}
+  .mk p{font-size:15px;grid-template-columns:44px 1fr}.mk b{font-size:16px}.mk i{font-size:11px}.notes{margin:14px 18px 0;font-size:11px}
   .fig b{font-size:20px}.fig span{font-size:11px}
-  .film{grid-template-columns:110px 1fr 52px}.film img.poster{width:110px;height:62px}.film .t{font-size:15px}.film .u{font-size:12px}.film img.qr{width:52px;height:52px}
+  .film{grid-template-columns:110px 1fr 52px}.film img.poster,.film .poster{width:110px;height:62px}.film .t{font-size:15px}.film .u{font-size:12px}.film img.qr{width:52px;height:52px}
   .ft{margin:18px 18px 0;grid-template-columns:1fr}.ft .contact{text-align:left;font-size:13px}.ft .close{font-size:18px}
 }
 @page{size:A4;margin:0}
@@ -101,7 +113,12 @@ a{color:inherit}
       </section>
       <section class="sec">
         <h2>Market opportunity</h2>
-        <p>LML targets Britain's estimated 320,000 independent high street businesses, including restaurants, cafés, hair and beauty salons, gyms and fitness providers. The UK independent high street retail TAM is currently c.£85bn p.a. across 7,000+ high streets.</p>
+        <p>LML targets Britain's estimated 320,000 independent high street businesses across 7,000+ high streets, including restaurants, cafés, hair and beauty salons, gyms and fitness providers. Hospitality and salons alone lose an estimated £19bn+ a year to no-shows.<sup>†</sup></p>
+        <div class="mk">
+          <p><i>TAM</i><span><b>£83M a year.</b> LML's commission if all 320,000 used it, at just one £50 sale a week each. Every extra weekly sale adds the same again, with marketing products on top.</span></p>
+          <p><i>SAM</i><span><b>£36M a year.</b> The c.140,000 businesses inside the UK's 345 BIDs*, the partners we reach shops through.</span></p>
+          <p><i>SOM</i><span><b>£2.6M a year within five years.</b> 10,000 shops, our Base case and 7% of the SAM. Brighton's 250 retailers are the first step.</span></p>
+        </div>
       </section>
       <section class="sec">
         <h2>Commercial model</h2>
@@ -115,20 +132,20 @@ a{color:inherit}
         <p>Early partnerships with Business Improvement Districts (BIDs), Chambers of Commerce and local business networks provide routes to market that would be difficult for a new entrant to replicate quickly. As the platform scales, its proprietary transaction, pricing and customer behaviour data should further strengthen its AI capabilities, improve conversion and create a growing competitive advantage.</p>
       </section>
       <section class="sec ask">
-        <h2>Pre-seed round</h2>
-        <div class="amt">£250,000<small>SEIS</small></div>
-        <p>We are raising an initial £250,000 (SEIS) pre-seed round to complete the LML app, build the team and commence retailer onboarding in our launch area, with a target of 250 retailers.</p>
+        <h2>Partnership news</h2>
+        <p class="hl">Brighton BID to partner with Last Minute Local</p>
+        <p>We are pleased to announce our first partnership with a Business Improvement District (BID)*, Brilliant Brighton, giving us direct access to its 500+ members: Brighton's leading independent high street businesses. It will promote LML to them around twice a month through the first half of 2027, and is working with us on our launch event.</p>
       </section>
       <section class="sec">
         <h2>Conclusion</h2>
         <p>Last Minute Local presents an opportunity to build an entirely new transactional layer for Britain's independent high streets. By combining AI-driven dynamic pricing, local discovery and a low-friction retailer onboarding process, it aims to turn otherwise lost trading opportunities into measurable revenue.</p>
-        <p>With a working app, an identifiable initial market, potential distribution partnerships, an established comparable consumer behaviour model and a staged regional-to-national rollout strategy, LML will be seeking a further £750k in EIS funding to establish its initial market position and demonstrate a scalable business model.</p>
+        <p>We are raising an initial <b>£250,000 (SEIS)</b> pre-seed round to complete the app, build the team and onboard 250 Brighton &amp; Hove retailers. With a working app, a first BID partnership and a staged rollout, LML will then seek a further £750k (EIS) to establish its market position and prove a scalable model.</p>
       </section>
     </div>
   </div>
 
   <section class="see" aria-label="See it in action">
-    <h2 class="see-h">See it in action</h2>
+    <h2 class="see-h">See it in action, and the numbers</h2>
     <a class="film" href="https://lastminutelocal.co.uk/" target="_blank" rel="noopener">
       <img class="poster" src="/site-assets/lml-explainer-poster.jpg" alt="Retailer film">
       <div><div class="t">For retailers</div><div class="u">lastminutelocal.co.uk</div></div>
@@ -136,14 +153,21 @@ a{color:inherit}
     </a>
     <a class="film" href="https://lastminutelocal.co.uk/shoppers" target="_blank" rel="noopener">
       <img class="poster" src="/site-assets/lml-consumer-ad-poster.jpg" alt="Shopper film">
-      <div><div class="t">For shoppers</div><div class="u">lastminutelocal.co.uk/shoppers</div></div>
+      <div><div class="t">For shoppers</div><div class="u">lastminutelocal.co.uk<wbr>/shoppers</div></div>
       <img class="qr" src="/pitch-assets/qr-shoppers.svg" alt="QR code for the shopper site">
+    </a>
+    <a class="film" href="https://lastminutelocal.co.uk/financials" target="_blank" rel="noopener">
+      <div class="poster num" aria-hidden="true">£2.6M<small>Base case ARR</small></div>
+      <div><div class="t">The financials</div><div class="u">lastminutelocal.co.uk<wbr>/financials</div></div>
+      <img class="qr" src="/pitch-assets/qr-financials.svg" alt="QR code for the financial model">
     </a>
   </section>
 
+  <p class="notes">* A BID (Business Improvement District) is a local partnership of businesses that funds and promotes its high street. There are 345 in the UK. † Industry estimates: £17.6bn in hospitality (Zonal), £1.6bn in hair and beauty (Treatwell). TAM, SAM and SOM are LML commission at £5 per shop per week.</p>
+
   <footer class="ft">
     <p class="close">The investment proposition is simple: help independent businesses sell what would otherwise go unsold, <em>while building a scalable, commission-led marketplace for Britain's high streets.</em></p>
-    <div class="contact"><b>Steve Royal</b> · <a href="mailto:steve@lastminutelocal.co.uk">steve@lastminutelocal.co.uk</a> · 07860 368877<br>Deck: <a href="https://lastminutelocal.co.uk/pitch" target="_blank" rel="noopener">lastminutelocal.co.uk/pitch</a> · <a href="https://lastminutelocal.co.uk/financials" target="_blank" rel="noopener">Financials</a></div>
+    <div class="contact"><b>Steve Royal</b> · <a href="mailto:steve@lastminutelocal.co.uk">steve@lastminutelocal.co.uk</a> <br>07860 368877 · 020 3540 1374 · Deck: <a href="https://lastminutelocal.co.uk/pitch" target="_blank" rel="noopener">lastminutelocal.co.uk/pitch</a></div>
   </footer>
 </article>
 </body>

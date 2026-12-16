@@ -210,6 +210,16 @@
   .flag b { color: #92400E; }
   .flag.good { background: var(--teal-tint); border-color: #BFE6D9; }
   .flag.good b { color: var(--teal-deep); }
+  .tss { display: grid; gap: 10px; }
+  .tss .row { display: grid; grid-template-columns: 48px 120px 1fr; gap: 14px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line, #E5E7EB); }
+  .tss .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tss .tag { font: 700 11px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-align: center; padding: 7px 0; border-radius: 6px; background: var(--teal-tint); color: var(--teal-deep); }
+  .tss .row.som .tag { background: var(--teal-deep); color: #fff; }
+  .tss .v { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--teal-deep); }
+  .tss .d { font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+  .tss .d small { display: block; color: var(--grey); font-size: 11.5px; }
+  .lost { font-size: 12.5px; line-height: 1.5; margin: 4px 0 14px; color: var(--ink); }
+  @media (max-width: 640px) { .tss .row { grid-template-columns: 44px 1fr; } .tss .d { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -327,6 +337,20 @@
 
     <!-- =============== OUTPUTS =============== -->
     <div>
+      <!-- Market sizing: TAM / SAM / SOM, bottom up from the inputs -->
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">Output</span>
+          <h2>Market sizing</h2>
+          <span class="hint">TAM · SAM · SOM, as LML revenue</span>
+        </div>
+        <div class="card-body">
+          <p class="lost"><b>The problem:</b> UK hospitality and salons lose an estimated <b>£19bn+ a year</b> to no-shows alone (Zonal, £17.6bn; Treatwell, £1.6bn: industry estimates that include chains). LML's fee on all of that would be up to c.£1.9bn a year: the top-down ceiling. The figures below are bottom up: shops × what each pays us.</p>
+          <div class="tss" id="tssRows"></div>
+        </div>
+        <div class="flag" id="tssFlag"></div>
+      </div>
+
       <!-- Revenue matrix -->
       <div class="card">
         <div class="card-head">
@@ -389,7 +413,7 @@ const LAUNCH_FIELDS = [
   { key: 'teamCost1',        label: 'Founder salaries',           sub: '£ / month combined, two founders', pre: '£', val: 8333, step: 500 },
   { key: 'marketingBudget1', label: 'Marketing & outreach',       sub: 'Stage 1 total — flyers, digital, BID support', pre: '£', val: 40000, step: 2500 },
   { key: 'duration1',        label: 'Stage 1 duration',           sub: 'months', val: 9, step: 1 },
-  { key: 'targetRetailers1', label: 'Retailers by end of Stage 1', sub: 'Brighton & Hove', val: 250, step: 10 },
+  { key: 'targetRetailers1', label: 'Retailers by end of Stage 1', sub: 'Brighton & Hove, with our BID partner Brilliant Brighton promoting LML to its 500+ members ~twice a month, Jan–Jun 2027', val: 250, step: 10 },
 
   { group: 'Bridge — fundraising gap' },
   { key: 'gapMonths', label: 'Months between milestone and EIS landing', sub: 'founders + tech retainer keep running, no new marketing spend', val: 2, step: 1 },
@@ -570,7 +594,8 @@ const FIELDS = [
   { key: 'weeklyRate', label: 'Weekly commission / shop',   sub: 'e.g. 10% of one £50 sale a week', pre: '£', post: '/wk', val: 5, step: 0.5, editable: true },
 
   { group: 'Reference market' },
-  { key: 'ukBiz',        label: 'UK target businesses', sub: 'for market-share %', val: 320000, step: 10000 },
+  { key: 'ukBiz',        label: 'UK target businesses', sub: 'TAM: SumUp / ONS, 2024', val: 320000, step: 10000 },
+  { key: 'bidBiz',       label: 'Businesses in UK BIDs', sub: 'SAM: our route in, 345 BIDs (British BIDs)', val: 140000, step: 5000 },
   { key: 'tippingPoint', label: 'Tipping point',         sub: 'notional break-even, pa', pre: '£', val: 500000, step: 10000 },
   { key: 'consumerRatio', label: 'App users needed / shop', sub: 'Too Good To Go averages ~650-750 registered users per partner', val: 150, step: 10 },
 
@@ -724,6 +749,20 @@ function renderOutputs() {
   document.getElementById('tippingFlag').outerHTML = m.aboveTipping
     ? `<div class="flag good" id="tippingFlag"><b>Clears the tipping point:</b> this scenario's ${gbpAbbr(m.nationalRev)} ARR is above the ${gbpAbbr(state.tippingPoint)} notional break-even line.</div>`
     : `<div class="flag" id="tippingFlag"><b>Below the tipping point:</b> this scenario's ${gbpAbbr(m.nationalRev)} ARR is short of the ${gbpAbbr(state.tippingPoint)} notional break-even line by ${gbpAbbr(state.tippingPoint - m.nationalRev)}.</div>`;
+
+  // Market sizing (Sir Richard Harpin's TAM / SAM / SOM): every tier is LML revenue, bottom up.
+  const perShop = state.weeklyRate * 52;
+  const tam = state.ukBiz * perShop, sam = state.bidBiz * perShop, som = state.shops * perShop;
+  const somOfSam = sam ? som / sam * 100 : 0, somOfTam = tam ? som / tam * 100 : 0;
+  const n = v => v.toLocaleString('en-GB');
+  document.getElementById('tssRows').innerHTML = `
+    <div class="row"><span class="tag">TAM</span><span class="v">${gbpAbbr(tam)}</span><span class="d">All ${n(state.ukBiz)} UK businesses at ${gbp(state.weeklyRate,2)} a week each.<small>The dream: every possible customer, no competitors.</small></span></div>
+    <div class="row"><span class="tag">SAM</span><span class="v">${gbpAbbr(sam)}</span><span class="d">The ${n(state.bidBiz)} businesses in the UK's BIDs, the partners we reach shops through.<small>The strategy: who we can serve with this model.</small></span></div>
+    <div class="row som"><span class="tag">SOM</span><span class="v">${gbpAbbr(som)}</span><span class="d">${n(state.shops)} active shops: ${pct(somOfSam,1)} of the SAM, ${pct(somOfTam,1)} of the TAM.<small>The plan: what we can win. Our Base case, 10,000 shops, is the five-year SOM.</small></span></div>`;
+  const tooBig = somOfSam > 25, tooSmall = somOfTam < 1;
+  document.getElementById('tssFlag').outerHTML = (!tooBig && !tooSmall)
+    ? `<div class="flag good" id="tssFlag"><b>Passes both investor tests:</b> the SOM is under 25% of the SAM and over 1% of the TAM. Every extra £50 sale a week per shop adds the same again; marketing products come on top.</div>`
+    : `<div class="flag" id="tssFlag"><b>${tooBig ? 'SOM is over 25% of the SAM' : 'SOM is under 1% of the TAM'}:</b> ${tooBig ? 'expect questions on competition and resources, or show how this scenario reaches beyond the BIDs.' : 'expect to be asked whether the market is too crowded.'}</div>`;
 
   renderMatrix();
   syncPresetButtons();

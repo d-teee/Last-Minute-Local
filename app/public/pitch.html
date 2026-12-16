@@ -278,6 +278,21 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
 .s6 .split .bigstats{margin-top:0;grid-template-columns:1fr 1fr;gap:36px 48px}
 .s6 .split .bigstats b{font-size:72px}
 .s6 .callout{margin-top:36px;font-size:32px}
+.mkt{display:grid;grid-template-columns:1fr 430px;gap:72px;margin-top:40px;align-items:center}
+.lost{display:flex;align-items:center;gap:26px;background:var(--ink);color:var(--chalk);border-radius:20px;padding:20px 28px}
+.lost b{font-family:var(--d);font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--mint-bright);flex:none}
+.lost span{font-size:21px;line-height:1.35;color:#c6d6d1}
+.lost sup,.tss sup{font-size:.6em;line-height:0}
+.tss{display:grid;gap:14px;margin-top:22px}
+.tss div{display:grid;grid-template-columns:64px 190px 1fr;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tss div.som{border-bottom:0;padding-bottom:0}
+.tss i{font:500 16px/1 var(--m);font-style:normal;letter-spacing:.08em;color:var(--mint-deep);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px 0;text-align:center}
+.tss .som i{background:var(--ink);color:var(--mint-bright);border-color:var(--ink)}
+.tss b{font-family:var(--d);font-size:54px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--mint-deep)}
+.tss b small{font-size:20px;letter-spacing:0;color:var(--muted);margin-left:4px}
+.tss span{font-size:19px;line-height:1.4;color:var(--muted-ink)}
+.tss strong{color:var(--ink)}
+.rings{width:430px;height:430px}
 .s10 h2{max-width:880px}
 .s10 .ph{position:absolute;right:104px;top:70px;width:500px;height:196px}
 
@@ -311,7 +326,14 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
 .routes ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .routes li{font-size:18px;font-weight:600;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .routes li.first{background:var(--mint);border-color:var(--mint)}
-.s8q .quote p{font-size:33px;line-height:1.2}
+.s8q .quote p{font-size:28px;line-height:1.2}
+.s8q .quotes{margin-top:28px;gap:40px}
+.s8q .quote{padding:32px 36px 28px}
+.s8q .quote footer{padding-top:22px}
+.partner{margin-top:36px;background:var(--mint);color:var(--ink);border-radius:22px;padding:24px 32px;display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}
+.partner .k{font:700 15px/1.3 var(--b);letter-spacing:.14em;text-transform:uppercase}
+.partner b{display:block;font-family:var(--d);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.partner p{font-size:19px;line-height:1.4;margin-top:8px;color:#0d2e25}
 .upside .k{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep);margin-bottom:-2px}
 .modelpanel{margin-top:28px;display:grid;grid-template-columns:100px 1fr auto;gap:28px;align-items:center;background:var(--mint);border-radius:22px;padding:22px 32px;text-decoration:none;color:var(--ink)}
 .modelpanel img{width:100px;height:100px;background:#fff;border-radius:10px;padding:5px}
@@ -355,6 +377,7 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
   .price{font-size:54px}
   .dive-card{grid-template-columns:1fr;text-align:center}
   .bigstats b{font-size:56px}.bigstats span{font-size:17px}
+  .mkt{grid-template-columns:1fr;gap:28px}.rings{width:100%;max-width:320px;height:auto;margin:0 auto}.lost{flex-direction:column;align-items:flex-start;gap:8px}.lost b{font-size:48px}.lost span{font-size:17px}.tss div{grid-template-columns:52px 1fr;gap:6px 14px}.tss div span{grid-column:1/-1}.tss b{font-size:40px}.tss span{font-size:16px}
   .callout,.quote p{font-size:26px}
   .card h3{font-size:28px}.card p{font-size:17px}
   .upside .card{grid-template-columns:1fr}
@@ -378,6 +401,7 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
   .film .row b{font-size:21px}
   .diff{font-size:17px}
   .s8q .quote p{font-size:22px}
+  .partner{grid-template-columns:1fr;gap:10px;padding:20px}.partner b{font-size:24px}.partner p{font-size:16px}
   .modelpanel{grid-template-columns:1fr;gap:16px;padding:22px}
   .modelpanel img{width:88px;height:88px}
   .modelpanel b{font-size:28px}.modelpanel i{justify-self:start}
@@ -542,16 +566,30 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
 <section class="slide s6 mid" id="slide-7" aria-label="Slide 7">
   <span class="kick">The market</span>
   <h2 class="display">320,000 retailers. <em>Many ways in.</em></h2>
-  <div class="split">
-  <div class="bigstats c4">
-    <div class="rise"><b>320k</b><span>UK retail businesses, before the wider service economy</span></div>
-    <div class="rise d1"><b>7,000</b><span>high streets across Great Britain</span></div>
-    <div class="rise d2"><b>345</b><span>Business Improvement Districts (BIDs): local partnerships that fund and promote their high streets, with c.140,000 member businesses</span></div>
-    <div class="routes rise d3"><span class="k">Our routes in</span><ul><li>BIDs</li><li>Chambers of Commerce</li><li>Trade associations</li><li>Local business networks</li></ul></div>
+  <div class="mkt">
+    <div>
+      <div class="lost rise"><b>£19bn+</b><span>lost every year to no-shows in UK hospitality and salons alone.<sup>†</sup> That's what LML wins back.</span></div>
+      <div class="tss">
+        <div class="rise d1"><i>TAM</i><b>£83M<small>/yr</small></b><span>All <strong>320,000</strong> UK retail businesses across 7,000 high streets, at just one £50 sale a week each.</span></div>
+        <div class="rise d2"><i>SAM</i><b>£36M<small>/yr</small></b><span>The <strong>c.140,000</strong> businesses in the UK's 345 BIDs*, our route in, then Chambers of Commerce and trade bodies.</span></div>
+        <div class="som rise d3"><i>SOM</i><b>£2.6M<small>/yr</small></b><span><strong>10,000 shops</strong> within five years: our Base case, 7% of the SAM. Brighton's 250 are the first step.</span></div>
+      </div>
+    </div>
+    <svg class="rings rise d2" viewBox="0 0 440 440" role="img" aria-label="Nested circles drawn to scale: 320,000 businesses, 140,000 in BIDs, 10,000 in our Base case">
+      <circle cx="220" cy="220" r="218" fill="#E3EEE9"/>
+      <circle cx="220" cy="292" r="146" fill="#BFE6D6"/>
+      <circle cx="220" cy="398" r="39" fill="#071B16"/>
+      <text x="220" y="44" text-anchor="middle" font-family="DM Mono" font-size="15" letter-spacing="1.5" fill="#1f7a60">TAM</text>
+      <text x="220" y="80" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="#071B16">320,000</text>
+      <text x="220" y="104" text-anchor="middle" font-family="Instrument Sans" font-size="15" fill="#4a5b56">UK businesses</text>
+      <text x="220" y="196" text-anchor="middle" font-family="DM Mono" font-size="15" letter-spacing="1.5" fill="#1f7a60">SAM</text>
+      <text x="220" y="232" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="#071B16">140,000</text>
+      <text x="220" y="256" text-anchor="middle" font-family="Instrument Sans" font-size="15" fill="#4a5b56">in BIDs</text>
+      <text x="220" y="394" text-anchor="middle" font-family="DM Mono" font-size="13" letter-spacing="1.5" fill="#7FE3C0">SOM</text>
+      <text x="220" y="414" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="#fff">10,000</text>
+    </svg>
   </div>
-  <figure class="ph rise d2" data-label="IMAGE: Brighton high street"><img src="/pitch-assets/brighton-street.jpg" alt="A busy Brighton high street" onerror="this.remove()"></figure>
-  </div>
-  <div class="foot"><span class="src">SumUp / ONS, 2024 · SumUp High Street Trend Report · British BIDs.</span></div>
+  <div class="foot"><span class="src">Revenue is LML commission at £5 per shop a week (10% of one £50 sale). Every extra weekly sale adds the same again; marketing products come on top. Circles drawn to scale.<br>*BID: Business Improvement District. †Industry estimates: £17.6bn hospitality (Zonal), £1.6bn hair and beauty (Treatwell). SumUp / ONS, 2024 · SumUp High Street Trend Report · British BIDs.</span></div>
   <span class="num">07</span>
 </section>
 
@@ -559,9 +597,10 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
 <section class="slide s7 s8q slate mid" id="slide-8" aria-label="Slide 8">
   <span class="kick">Early support</span>
   <h2 class="display">People are <em>starting to talk.</em></h2>
+  <div class="partner rise"><span class="k">Partnership news</span><div><b>Brighton BID to partner with Last Minute Local</b><p>Our first BID* partnership. Brilliant Brighton will promote LML to its 500+ members, Brighton's leading independent high street businesses, around twice a month through the first half of 2027, and is working with us on our launch event.</p></div></div>
   <div class="quotes">
     <blockquote class="quote rise" style="margin:0"><span class="co">Channel 4</span><p>We at Channel4 really do believe there is huge scope to work collaboratively as you move forward and we will match your Channel4 digital tv campaign investment £ for £ as a show of support.</p><footer><b>Nick Archer</b>Senior Client Lead, Channel 4 TV</footer></blockquote>
-    <blockquote class="quote rise d1" style="margin:0"><span class="co">BrilliantBrighton</span><p>LastMinuteLocal have created a sustainable… state-of-the-art platform with simple navigation… that could become a key feature in the revival of our town centre.</p><footer><b>Gavin Stewart</b>CEO, BrilliantBrighton (BID*, 500+ Brighton retailers)</footer></blockquote>
+    <blockquote class="quote rise d1" style="margin:0"><span class="co">Brilliant Brighton</span><p>LastMinuteLocal have created a sustainable… state-of-the-art platform with simple navigation… that could become a key feature in the revival of our town centre.</p><footer><b>Gavin Stewart</b>CEO, Brilliant Brighton (BID*, 500+ Brighton retailers)</footer></blockquote>
   </div>
   <p class="src src-abs" style="color:#8fa8a0">*BID: Business Improvement District, a local partnership of businesses that funds and promotes its high street. There are 345 in the UK.</p>
   <span class="num">08</span>
@@ -606,7 +645,7 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
         <div class="rise d3"><span class="k">Bull · 50,000 shops</span><b id="arrBull">£13M <small>ARR</small></b><span>50% EBIT</span><span class="share">Only 15.6% of UK retailers</span></div>
         <div class="moon rise d4"><span class="k">Moonshot · 100,000</span><b id="arrMoon">£26M <small>ARR</small></b><span>The ultimate ambition</span><span class="share">31% of UK retailers</span></div>
       </div>
-      <p class="src" style="margin-top:16px">Annual recurring revenue from commission only, once established nationally after the Series A. Even at £2.50 a week, the Bear case brings in £650k a year. Shares are of the UK's 320,000 retail businesses.</p>
+      <p class="src" style="margin-top:16px">Annual recurring revenue from commission only, once established nationally after the Series A. Even at £2.50 a week, the Bear case brings in £650k a year. Shares are of the UK's 320,000 retail businesses. The Base case is our SOM.</p>
     </div>
     <div class="runway rise d2">
       <span class="k">Launch Phase · 20 months</span>
@@ -637,7 +676,7 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
   <h2 class="display">Brighton proves it. Sussex scales it. <em>Then the UK.</em></h2>
   <figure class="ph" data-label="IMAGE: Independent high street"><img src="/pitch-assets/shopfront.jpg" alt="An independent high street" onerror="this.remove()"></figure>
   <div class="steps">
-    <div class="step now rise"><span class="k"><span>Step 1 · SEIS</span><span>Months 1–9</span></span><h3>Brighton &amp; Hove</h3><ul><li>250 retailers, onboarded with BrilliantBrighton and the Chamber</li><li>280,000 people in one dense, independent city</li><li>Face-to-face onboarding, flyers and local digital</li></ul></div>
+    <div class="step now rise"><span class="k"><span>Step 1 · SEIS</span><span>Months 1–9</span></span><h3>Brighton &amp; Hove</h3><ul><li>250 retailers, onboarded with our BID partner Brilliant Brighton and the Chamber</li><li>280,000 people in one dense, independent city</li><li>Face-to-face onboarding, flyers and local digital</li></ul></div>
     <div class="step rise d1"><span class="k"><span>Step 2 · EIS</span><span>Months 12–20</span></span><h3>Brighton deep, then Sussex</h3><ul><li>Brighton to 500 retailers, launched with "Brighton's Black Saturday"</li><li>500 more across 3–5 Sussex towns</li><li>Next town opens once Brighton passes its success tests</li></ul><p class="c4">Channel 4 matches our ad spend, pound for pound.</p></div>
     <div class="step rise d2"><span class="k"><span>Step 3 · Series A</span><span>Year 2+</span></span><h3>The UK</h3><ul><li>Sussex data raises the Series A</li><li>BIDs*, Chambers of Commerce and trade bodies, town by town</li><li>The Brighton playbook, repeated city by city</li></ul></div>
   </div>
@@ -678,7 +717,7 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
   </div>
   <div class="close">
     <p>The high street doesn't need saving. <em>It needs the right tools.</em></p>
-    <div class="contact"><b>Steve Royal</b><br><a href="mailto:steve@lastminutelocal.co.uk">steve@lastminutelocal.co.uk</a> · 07860 368877<br><a href="https://lastminutelocal.co.uk" target="_blank" rel="noopener">lastminutelocal.co.uk</a></div>
+    <div class="contact"><b>Steve Royal</b><br><a href="mailto:steve@lastminutelocal.co.uk">steve@lastminutelocal.co.uk</a><br>07860 368877 · 020 3540 1374<br><a href="https://lastminutelocal.co.uk" target="_blank" rel="noopener">lastminutelocal.co.uk</a></div>
   </div>
 </section>
 
@@ -718,6 +757,9 @@ input[type=range]{width:100%;accent-color:var(--mint-bright);height:28px;cursor:
     <p><b>Lost revenue</b>Illustrative: just £10 a day of unsold time or stock at each of 320,000 UK retailers is £3.2M a day.</p>
     <p><b>Shop closures</b>13,479 UK store closures in 2024: Centre for Retail Research, December 2024.</p>
     <p><b>Market size</b>320,000 UK retail businesses: SumUp / ONS, 2024. 7,000 high streets: SumUp High Street Trend Report.</p>
+    <p><b>No-shows</b>£17.6bn a year in lost sales in UK hospitality: Zonal, "The truth behind no-shows". Up to £1.6bn a year in hair and beauty: Treatwell, 2025. Both are industry estimates and include chains.</p>
+    <p><b>TAM, SAM, SOM</b>Bottom up, at £5 a week commission per shop: TAM 320,000 × £260 = £83M a year; SAM 140,000 BID members = £36M; SOM 10,000 shops (Base case) = £2.6M, 7% of SAM and 3% of TAM.</p>
+    <p><b>Brilliant Brighton</b>Promotion to its 500+ members around twice a month, January to June 2027: Brilliant Brighton comms plan, December 2026.</p>
     <p><b>BIDs</b>345 Business Improvement Districts with c.140,000 member businesses: British BIDs.</p>
     <p><b>Too Good To Go</b>120M+ registered users, 180,000+ active partners, 20+ countries: Too Good To Go company figures, 2026.</p>
     <p><b>Brighton and Sussex</b>Brighton &amp; Hove population 280,000; Brighton plus major Sussex towns 1.7M: ONS mid-year estimates.</p>
